@@ -35,13 +35,13 @@ validación independiente de su cinética.
 Con el lecho congelado, se ajustaron $a_{\max}$ y $\rho$ contra
 tres cierres de gas de D1 (días~6 y~8 saturados, día~10 exacto) y los siete
 pesajes de la curva de crecimiento. Los valores obtenidos fueron
-$a_{\max} = 1.25$~d$^{-1}$, en el interior de su cota, y
+$a_{\max} = 1.28$~d$^{-1}$, en el interior de su cota, y
 $\rho = 15.00$~mg~C~d$^{-1}$, en la cota superior de búsqueda; este último
 se interpreta como límite del ajuste y no como estimación puntual precisa.
 El RMSE censurado de gas
-fue 14.37~ppm/min (4.0~\% de la media observada, 357.21~ppm/min), dentro del
+fue 12.12~ppm/min (3.4~\% de la media observada, 357.21~ppm/min), dentro del
 criterio de buen ajuste, con el único cierre exacto reproducido con un error
-de $-5.3$~\%. El crecimiento, empleado únicamente como restricción
+de $-5.5$~\%. El crecimiento, empleado únicamente como restricción
 fisiológica de la calibración y no como salida de predicción evaluada, mostró
 un desajuste sistemático: el modelo subestima el arranque ($-55$~\% en el
 día~4) y sobreestima el final ($+36$~\% en el día~10), con un RMSE de
@@ -60,15 +60,17 @@ criterio de aceptación declarado, pero sin margen.
 
 \paragraph{Comparación con el modelo de referencia.}
 El Cuadro~\ref{tab:e0_c_d1} compara ambas configuraciones cierre a cierre.
-El modelo completo redujo el RMSE censurado de gas en un 86~\% (de 105.77 a
-14.37~ppm/min) y el error del único cierre exacto de $+14.9$ a $-5.3$~\%.
+El modelo completo redujo el RMSE censurado de gas en un 89~\% (de 105.77 a
+12.12~ppm/min) y el error del único cierre exacto de $+14.9$ a $-5.5$~\%.
 Ninguna configuración
 alcanzó la cota saturada del día~6 ---aunque el modelo completo quedó a un
-4.2~\% por debajo---: la emisión temprana observada excede lo
+2.9~\% por debajo---: la emisión temprana observada excede lo
 que cualquiera de las dos estructuras reproduce, una limitación que se
 declara y se retoma en la discusión. La mejora del
 modelo completo proviene del lecho microbiano de Monod y de la
-recalibración del núcleo.
+recalibración del núcleo. La Figura~\ref{fig:d1_flujo} compara las
+trayectorias completas de ambas configuraciones frente a los cierres
+observados.
 
 \begin{table}[htbp]
   \centering
@@ -89,14 +91,29 @@ recalibración del núcleo.
     \toprule
     Día larvario & Observado (ppm/min) & E0 (ppm/min) & C (ppm/min) \\
     \midrule
-    6 (saturado) & $\geq 474.23$ & 296.03 & 454.53 \\
-    8 (saturado) & $\geq 311.82$ & 341.42 & 467.70 \\
-    10 (exacto)  & 285.57 & 328.11 ($+14.9$~\%) & 270.35 ($-5.3$~\%) \\
+    6 (saturado) & $\geq 474.23$ & 296.03 & 460.24 \\
+    8 (saturado) & $\geq 311.82$ & 341.42 & 475.91 \\
+    10 (exacto)  & 285.57 & 328.11 ($+14.9$~\%) & 269.93 ($-5.5$~\%) \\
     \midrule
-    RMSE censurado & --- & 105.77 (29.6~\%) & 14.37 (4.0~\%) \\
+    RMSE censurado & --- & 105.77 (29.6~\%) & 12.12 (3.4~\%) \\
     \bottomrule
   \end{tabular}
 \end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figuras/d1_modelos_observados.pdf}
+  \caption{Trayectorias de CO$_2$ en D1 del modelo de referencia E0 (gris)
+  y del modelo completo C (negro), frente a los cierres observados. El
+  círculo es el único cierre exacto (día~10); los triángulos con flecha son
+  cotas inferiores por saturación del sensor, no valores exactos. El tramo
+  posterior al día~10 se dibuja discontinuo por ser extrapolación fuera del
+  rango medido. Los escalones hacia los días~3--4 corresponden a la
+  transición del instar~5 al~6 en la formulación de Eriksen, y la caída de
+  C hacia el día~9 a la entrada en prepupa (instar~7), una fase sin
+  mediciones propias.}
+  \label{fig:d1_flujo}
+\end{figure}
 
 \paragraph{Límites del ajuste.}
 Se declaran cuatro límites. Primero, la evidencia de gas en tratamientos se
@@ -121,13 +138,13 @@ modelo y no como validación experimental de la prepupa.
 \paragraph{Sensibilidad y optimalidad de los parámetros.}
 La sensibilidad local se evaluó perturbando $\pm 20$~\% cada parámetro
 calibrado, solo hacia el interior en las fronteras. El costo del ajuste fue
-más sensible a $a_{\max}$: reducirla un 20~\% elevó el costo de 28.49 a
-52.12, mientras que $\rho$ mostró un óptimo plano por encima de su valor
+más sensible a $a_{\max}$: reducirla un 20~\% elevó el costo de 30.84 a
+57.37, mientras que $\rho$ mostró un óptimo plano por encima de su valor
 calibrado. Una rejilla de 330 combinaciones de $a_{\max}$ y $\rho$ confirmó
 que el mínimo se encuentra en los valores calibrados, sin otro mínimo local
 de menor costo. El parámetro $k_{\mathrm{ref}}$ mostró una tensión entre
 bloques de datos: aumentarlo un 10~\% mejoraría el RMSE de los tratamientos
-(de 14.37 a 7.63~ppm/min), pero degradaría el de los controles de 2.07 a
+(de 12.12 a 5.65~ppm/min), pero degradaría el de los controles de 2.07 a
 16.52~ppm/min. Se conservó el valor calibrado contra los controles, la
 única medición directa de la cinética microbiana; la tensión indica que el
 lecho con larvas emite más de lo que la cinética medida sin larvas

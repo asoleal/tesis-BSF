@@ -44,7 +44,7 @@ def simular_control(k_ref: float, delta_CS: float, dias: np.ndarray):
         if not sol.success:
             raise RuntimeError(sol.message)
         y = sol.y[:, -1]
-        for d in dias[(dias > a) & (dias <= b)]:
+        for d in dias[(dias >= a) & (dias <= b)]:
             D_C, X = sol.sol(d)
             q = tasas_lecho(max(D_C, 0.0), max(X, 0.0), T_CAMARA_C, p)
             ppm[d] = float(carbono_a_ppm_min(q["rCmic"], T_K=T_K))

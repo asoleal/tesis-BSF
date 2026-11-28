@@ -41,9 +41,9 @@ def asimilacion(B: float, t: float, p: ParametrosEriksen) -> tuple[float, float]
     """
     B = max(float(B), 0.0)
     I = instar(B, t, p)
-    if I < 6:
+    if I < 6 and not p.freno_continuo:
         a = p.amax
-    elif I == 6:
+    elif I < 7:
         a = p.amax * max(1.0 - (B / Bmax_t(t, p)) ** p.alpha, 0.0)
     else:
         a = 0.0

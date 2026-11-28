@@ -23,7 +23,7 @@ from modelo_d1.lecho import ParametrosLecho
 from modelo_d1.acople import simular_c, rhs
 from modelo_d1.camara import carbono_a_ppm_min
 
-BASE = {"k_ref": K_REF, "delta_CS": DELTA_CS, "a_max": 1.2504, "rho": 14.9998}
+BASE = {"k_ref": K_REF, "delta_CS": DELTA_CS, "a_max": 1.2831, "rho": 15.0}
 COTAS = {"k_ref": (1e-3, 1.0), "delta_CS": (0.05, 0.95),
          "a_max": (1.0, 1.5), "rho": (0.5, 15.0)}
 
@@ -45,7 +45,7 @@ def cargar_datos():
 
 def evaluar(k_ref, delta_CS, a_max, rho, datos):
     dias_gas, obs_gas, sat, dias_crec, obs_crec, de = datos
-    p = ParametrosEriksen(amax=a_max, rho=rho)
+    p = ParametrosEriksen(amax=a_max, rho=rho, freno_continuo=True)
     pl = ParametrosLecho(k_ref=k_ref, delta_CS=delta_CS)
     dias = np.unique(np.concatenate([dias_gas, dias_crec]))
     C = simular_c(dias, p, pl)

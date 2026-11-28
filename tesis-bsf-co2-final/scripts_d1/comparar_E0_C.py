@@ -50,7 +50,7 @@ def main():
              for i, d in enumerate(dias_E0)}
 
     # C calibrado
-    p = ParametrosEriksen(amax=A_MAX, rho=RHO)
+    p = ParametrosEriksen(amax=A_MAX, rho=RHO, freno_continuo=True)
     pl = ParametrosLecho(k_ref=K_REF, delta_CS=DELTA_CS)
     dias = np.unique(np.concatenate([dias_gas, dias_crec]))
     C = simular_c(dias, p, pl)

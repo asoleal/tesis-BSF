@@ -44,9 +44,9 @@ def peso_fresco(B, Ltot, p):
             + Ltot / p.delta_CL) / F_MS
 
 
-def predecir(theta, dias_gas, dias_crec):
+def predecir(theta, dias_gas, dias_crec, suavizado=True):
     a_max, rho = theta
-    p = ParametrosEriksen(amax=a_max, rho=rho)
+    p = ParametrosEriksen(amax=a_max, rho=rho, freno_continuo=suavizado)
     pl = ParametrosLecho(k_ref=K_REF, delta_CS=DELTA_CS)
     dias = np.unique(np.concatenate([dias_gas, dias_crec]))
     C = simular_c(dias, p, pl)
@@ -58,7 +58,8 @@ def predecir(theta, dias_gas, dias_crec):
     return np.array([ppm[d] for d in dias_gas]), np.array([ph[d] for d in dias_crec])
 
 
-def main():
+def main(suavizado=True):
+    SUAVIZADO = suavizado
     cierres = pd.read_csv("datos/procesados/cierres_etiquetados.csv")
     gas = cierres[(~cierres["excluir_promedio"]) & (cierres["Gas"] == "co2")
                   & (cierres["condicion"] == "tratamiento") & (cierres["dieta"] == "D1")
@@ -74,7 +75,7 @@ def main():
     de = np.maximum(crec["de_mg"].to_numpy(float), 0.1 * obs_crec)
 
     def residuos(theta):
-        ppm, ph = predecir(theta, dias_gas, dias_crec)
+        ppm, ph = predecir(theta, dias_gas, dias_crec, SUAVIZADO)
         r_gas = np.where(sat & (ppm >= obs_gas), 0.0, (ppm - obs_gas) / PESO_GAS)
         return np.concatenate([r_gas, (ph - obs_crec) / de])
 
@@ -87,18 +88,19 @@ def main():
         if mejor is None or sol.cost < mejor.cost:
             mejor = sol
     a_max, rho = mejor.x
-    ppm, ph = predecir(mejor.x, dias_gas, dias_crec)
+    ppm, ph = predecir(mejor.x, dias_gas, dias_crec, SUAVIZADO)
 
     residuo_sat = np.where(sat & (ppm >= obs_gas), 0.0, ppm - obs_gas)
     rmse_cens = float(np.sqrt(np.mean(residuo_sat ** 2)))
     rmse_crec = float(np.sqrt(np.mean((ph - obs_crec) ** 2)))
 
+    sufijo = ""  # el suavizado es el C definitivo
     Path("resultados/d1").mkdir(parents=True, exist_ok=True)
     pd.DataFrame({
         "parametro": ["a_max", "rho"],
         "valor": [a_max, rho],
         "cota_inferior": lo, "cota_superior": hi,
-    }).to_csv("resultados/d1/calibracion_etapa2.csv", index=False)
+    }).to_csv(f"resultados/d1/calibracion_etapa2{sufijo}.csv", index=False)
 
     print(f"a_max = {a_max:.4f} d^-1, rho = {rho:.4f} mg C/d")
     print(f"RMSE gas censurado = {rmse_cens:.2f} ppm/min")
@@ -113,4 +115,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(suavizado="--original" not in sys.argv)  # suavizado por defecto
