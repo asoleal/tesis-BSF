@@ -75,8 +75,12 @@ recalibración del núcleo.
   \small
   \caption{Comparación del modelo de referencia (E0) y el modelo completo
   (C) en los cierres de gas de D1. Los valores con $\geq$ son cotas
-  inferiores por saturación del sensor. Los errores relativos del cierre
-  exacto se indican entre paréntesis. Los porcentajes del RMSE censurado
+  inferiores por saturación del sensor, no valores exactos: por eso el error
+  relativo al valor observado solo se reporta para el cierre exacto (día~10,
+  entre paréntesis). En los cierres saturados no hay error relativo definido;
+  el RMSE censurado solo penaliza las predicciones que quedan por debajo de
+  la cota, y una predicción por encima de ella es compatible con la medición
+  sin que ello implique exactitud. Los porcentajes del RMSE censurado
   usan como denominador la media de los tres cierres observados
   (357.21~ppm/min). La evaluación del desempeño se refiere exclusivamente
   al CO$_2$; el crecimiento se empleó como restricción de calibración.}
