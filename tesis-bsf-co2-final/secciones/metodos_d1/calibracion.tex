@@ -1,0 +1,37 @@
+% secciones/metodos_d1/calibracion.tex -- Calibracion (variante D1)
+
+Cada parámetro recibe uno de tres tratamientos: se hereda del modelo de
+referencia sin reajuste, se fija por argumento de identificabilidad o de
+literatura, o se calibra contra los datos de D1. Los parámetros heredados
+($Y_B$, $Y_L$, $m$, $\alpha = \beta = 1$, $t_{p,\min}$, $\delta_I$,
+$B_{\max,0}$ y los coeficientes $\delta$) provienen de la Tabla~1 y del
+archivo oficial de \textcite{eriksenDynamicModellingFeed2022}; los valores
+fijos de las extensiones y las cotas de búsqueda se listan en el Material
+Suplementario.
+
+\paragraph{Etapa 1: el lecho, contra los controles sin larvas.}
+Con $N = 0$ se ajustan $k_{\mathrm{ref}}$ (en escala $\log_{10}$) y
+$\delta_{CS}$ contra las tasas de CO$_2$ de los tres controles de D1.
+Los parámetros $X_0 = 1$~g~C, $Y_X = 0.4$, $K_{SM} = 50$~g~C,
+$k_d = 0.05$~d$^{-1}$ permanecen fijos por
+identificabilidad o literatura.
+
+\paragraph{Etapa 2: el sistema completo, contra gas y crecimiento.}
+Con el lecho congelado, se ajustan $a_{\max}$ y $\rho$ contra
+los tres cierres de gas de los tratamientos y los siete pesajes. Los cierres
+saturados aportan una cota inferior: su residuo se anula cuando el modelo
+predice por encima de lo observado y solo penaliza predicciones por debajo.
+Los residuos de gas se ponderan con un peso uniforme declarado de
+25~ppm/min ---una ponderación del ajuste, no un intervalo
+metrológico--- y los de crecimiento con la desviación estándar entre
+réplicas, con un piso del 10~\% del valor. El ajuste usa mínimos cuadrados
+por región de confianza reflectante, repetido desde cuatro puntos de
+arranque para reducir el riesgo de mínimos locales. No hay una tercera
+etapa de prepupa, porque el experimento no incluyó esa fase.
+
+\paragraph{Criterios de interpretación.}
+Se declaran criterios operativos del estudio, no umbrales universales: en
+calibración, un RMSE inferior al 30~\% de la media observada se considera
+aceptable, e inferior al 15~\%, bueno. La línea base E0 corresponde al
+modelo de referencia con sus parámetros originales, sin lecho ni acople y
+sin ninguna recalibración, evaluada sobre los mismos cierres y pesajes.

@@ -1,0 +1,46 @@
+% secciones/discusion_d1.tex -- Discusion (variante D1)
+
+La primera pregunta del estudio era si el modelo de referencia reproduce
+datos independientes obtenidos en las condiciones para las que fue
+parametrizado. La respuesta es afirmativa, aunque al límite: con sus
+parámetros originales y sin reajuste, E0 alcanzó un RMSE censurado de
+105.77~ppm/min (29.6~\% de la media observada), cubrió la cota saturada
+del día~8 y reprodujo el único cierre exacto con un error de $+14.9$~\%.
+Este resultado complementa las evaluaciones publicadas por
+\textcite{eriksenDynamicModellingFeed2022}, que empleaban los mismos
+escenarios de parametrización: aquí el núcleo se aplicó a un experimento
+independiente, con estado inicial medido y sin ajuste alguno. Que el error
+quede justo por debajo del criterio de aceptación, y que el modelo no
+alcance la emisión temprana del día~6, indica que la transferencia del
+núcleo es razonable pero no completa incluso en su dominio de dieta
+estándar.
+
+La mejora del modelo completo proviene de la fuente microbiana, no de
+cambios en la fisiología larvaria. El lecho de Monod, calibrado únicamente
+con los controles sin larvas, reprodujo la respiración del sustrato con un
+RMSE de 2.07~ppm/min (3.1~\% de la media), y su inclusión redujo el error
+de gas de los tratamientos de 29.6 a 6.7~\% de la media observada. Este
+resultado apoya la hipótesis de que una fracción sustancial de la emisión
+medida en cámaras de bioconversión proviene del lecho y no del insecto, en
+línea con la mezcla de fuentes reportada en reactores con
+\textit{H.~illucens}
+\parencite{ermolaevGreenhouseGasEmissions2019,parodiBioconversionEfficienciesGreenhouse2020a}.
+La cinética de Monod simple fue suficiente para representar esa fuente en
+la dieta estándar, sin necesidad de estructuras microbianas más complejas.
+
+El alcance de estas conclusiones está acotado por el diseño experimental.
+La evidencia de gas en tratamientos se apoya en un solo cierre exacto y dos
+cotas saturadas: mediciones con un sensor de mayor rango, o cierres más
+cortos que eviten la saturación, permitirían evaluar el ajuste sin
+censura. La emisión temprana del día~6 no fue alcanzada por ninguna de las
+dos configuraciones, lo que sugiere un pico de actividad que el núcleo ni
+el lecho de Monod simple representan; caracterizarlo requeriría cierres en
+los primeros días del lote. El desajuste sistemático del crecimiento
+temprano señala asimismo que el núcleo subestima la velocidad de arranque
+observada entre los días~2 y~4; una extensión con compartimento de
+reservas, como en el DEB estándar
+\parencite{kooijmanDynamicEnergyBudget2009}, es una vía para explorarlo.
+Finalmente, el experimento cubrió una dieta y la fase larvaria: la
+transferencia a otras dietas y a la prepupa queda como trabajo futuro, con
+controles sin larvas y réplicas independientes como parte necesaria del
+protocolo.

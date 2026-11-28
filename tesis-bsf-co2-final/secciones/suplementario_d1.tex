@@ -1,0 +1,340 @@
+% secciones/suplementario_d1.tex -- Material suplementario (variante D1)
+
+\section*{Material suplementario}
+
+\subsection{Correspondencia entre el modelo de Eriksen y la implementación}
+\label{sup:correspondencia}
+La comparación se realizó contra las ecuaciones del artículo de
+\textcite{eriksenDynamicModellingFeed2022}, su archivo oficial \emph{S1 Data}
+---hojas \emph{Main sheet} y \emph{Model}--- y la implementación de este
+estudio. Las referencias de celda corresponden a la primera fila de cálculo del
+archivo oficial; las filas siguientes repiten las mismas fórmulas.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Correspondencia del núcleo dinámico: ecuaciones impresas, archivo
+  oficial de Eriksen e implementación de este estudio.}
+  \label{tab:s9-nucleo}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{p{1.0cm}p{3.8cm}p{4.2cm}p{5.0cm}}
+    \toprule
+    Ecuación & Artículo impreso & \emph{S1 Data} & Este estudio \\
+    \midrule
+    (1)--(3) &
+    $dA/dt=0$, $dB/dt=r_B$ y
+    $dL_{\mathrm{tot}}/dt=r_L+\delta_{L,B}r_B$. &
+    \texttt{V4} verifica el cierre de asimilados; \texttt{H5} e \texttt{I5}
+    actualizan $B$ y $L_{\mathrm{tot}}$ por Euler. &
+    Las mismas ecuaciones definen \texttt{dB} y \texttt{dLtot}. El pool de
+    asimilados no se integra: su reparto instantáneo impone el mismo cierre. \\
+    \midrule
+    (4)--(5) &
+    $r_A=aB$, con $a$ según el instar. &
+    \texttt{N4} calcula $a$ y \texttt{P4=N4*H4}. &
+    $r_A=a_{\mathrm{ef}}B$. En E0, $a_{\mathrm{ef}}=a$; en el modelo completo,
+    $a_{\mathrm{ef}}=a\,\phi_D$, donde $\phi_D$ es la limitación por
+    disponibilidad de alimento, una extensión propia. \\
+    \midrule
+    (6) &
+    $r_{CO_2,m}=mB$. &
+    \texttt{Q4=C20*H4}. &
+    $r_{C,m}=mB$ en todos los instares, sin ningún factor adicional. \\
+    \midrule
+    (7)--(11) &
+    $r_B=\mu_BB$ hasta el instar 6 y cero en prepupa;
+    $\mu_B$ combina mantenimiento, costo de crecimiento y frenado logístico;
+    $r_{CO_2,B}=Y_Br_B$. &
+    \texttt{O4}, \texttt{R4} y \texttt{S4} aplican las mismas expresiones. &
+    Misma formulación: $r_B=\mu_B B$ hasta el instar~6 y $r_B=0$ en prepupa,
+    sin catabolismo estructural. \\
+    \midrule
+    (12)--(13) &
+    Reparto del excedente hacia lípidos y costo $Y_L$ solo durante su
+    síntesis. &
+    \texttt{T4} evalúa el signo del excedente y \texttt{U4} aplica el costo
+    solo si \texttt{T4>0}. &
+    Se calcula primero $s_L$ y después $r_L$ con la misma ramificación;
+    $r_{C,L}=Y_L\max(r_L,0)$. \\
+    \midrule
+    (14) &
+    Suma de mantenimiento y costos de síntesis estructural y lipídica. &
+    \texttt{AB4=(Q4+S4+U4)*(44/12)}. &
+    Suma de los mismos tres componentes, sin términos adicionales. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Correspondencia de estadios, integración y conversiones de
+  biomasa.}
+  \label{tab:s9-conversiones}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{p{1.0cm}p{3.8cm}p{4.2cm}p{5.0cm}}
+    \toprule
+    Ecuación & Artículo impreso & \emph{S1 Data} & Este estudio \\
+    \midrule
+    (15) &
+    El umbral de prepupa utiliza $B_{\max,0}$. &
+    \texttt{K4} usa $B_{\max,0}/\delta_I$ para pasar al instar 6, pero el
+    techo dinámico \texttt{G4} para pasar al instar 7. &
+    Se reproduce el archivo: la prepupa comienza cuando
+    $B\geq B_{\max}(\tau)$, no cuando supera el techo constante. \\
+    \midrule
+    (16) &
+    $B_{\max}$ permanece constante hasta $t_{p,\min}$ y luego decrece
+    linealmente. &
+    \texttt{G4} implementa las dos ramas según la edad fisiológica. &
+    \texttt{Bmax\_t} reproduce las ramas y añade el piso numérico cuando la
+    recta cruda deja el dominio fisiológico; con la calibración actual esto
+    ocurre dentro del periodo simulado. \\
+    \midrule
+    (17)--(18) &
+    Integración mediante Euler con paso de 0.01--0.02~d. &
+    Cada fila actualiza los estados con $\Delta t$; el valor predeterminado
+    es 0.01~d. &
+    Se emplea LSODA de paso adaptativo. Es una diferencia de método
+    numérico, no de ecuaciones. \\
+    \midrule
+    (19)--(21) &
+    Conversión de carbono estructural y lipídico a materia seca y fracción
+    lipídica. &
+    \texttt{W4}, \texttt{X4}, \texttt{Y4} y \texttt{AA4}. &
+    Se utilizan como observables en la verificación del núcleo; no añaden
+    estados ni modifican los balances dinámicos. \\
+    \midrule
+    (22) &
+    Conversión entre materia seca y peso fresco considerando el agua
+    estructural y los lípidos. &
+    \texttt{AC4} y \texttt{AD4}. &
+    Se evalúa en la verificación contra Eriksen. El factor $F_{MS}$ empleado
+    para preparar los datos propios es una convención separada y no sustituye
+    esta ecuación en dicha verificación. \\
+    \midrule
+    Iniciales &
+    No aparecen explícitamente como una ecuación numerada. &
+    \texttt{C35=C6*C11*C14} y\newline
+    \texttt{I4=C35*C13*(C12/}\newline
+    \texttt{(C11*C14))}. &
+    $B_0=X_{DW,0}\delta_{C,B}\delta_O$ y
+    $L_{\mathrm{tot},0}=B_0\delta_{L,B}\delta_{C,L}/
+    (\delta_{C,B}\delta_O)$: coincidencia exacta. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La comparación revela dos diferencias sustantivas entre el texto y su propio
+archivo. La primera es el umbral de prepupa de la ecuación~(15), ya descrito.
+La segunda es el carbono lipídico: el texto reporta $\delta_{C,L}=0.74$ para
+la trilaurina, mientras que \emph{Main sheet!C12} contiene 0.79; esta
+implementación conserva el valor del archivo. La ecuación~(7) impresa y la
+celda \texttt{R4}, en cambio, definen ambas el crecimiento estructural sin un
+máximo adicional en cero. Las guardas numéricas de la implementación protegen
+las evaluaciones fuera del dominio válido, pero no introducen una regla
+distinta dentro de las ramas fisiológicas.
+
+La verificación contra las métricas publicadas reproduce 54 de 60 casos
+(90~\%): $X_{DW}$, 15/15; tiempo de desarrollo, 14/15; contenido lipídico,
+15/15; y fracción de materia seca, 10/15. Se supera así el criterio mínimo
+declarado del 80~\%. Las seis discrepancias restantes se concentran en una
+métrica de tiempo de desarrollo y cinco de fracción de materia seca. Esta
+comparación evalúa fidelidad de implementación frente al modelo publicado; no
+constituye una validación independiente del modelo con los datos propios.
+
+\subsection{Parámetros: herencia, valores fijos y cotas de búsqueda}
+\label{sup:params}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Parámetros del núcleo larvario heredados de
+  \textcite{eriksenDynamicModellingFeed2022} sin reajuste.}
+  \label{tab:s5-eriksen}
+  \begin{tabular}{llp{1.8cm}p{6.8cm}}
+    \toprule
+    Parámetro & Valor & Unidad & Procedencia \\
+    \midrule
+    $Y_B$ & 0.44 & adimensional & Costo respiratorio de síntesis estructural;
+    Tabla~1 de Eriksen. \\
+    $Y_L$ & 0.42 & adimensional & Costo respiratorio de depósito lipídico;
+    Tabla~1 de Eriksen. \\
+    $m$ & 0.08 & d$^{-1}$ & Mantenimiento específico; Tabla~1 de Eriksen. \\
+    $\alpha$, $\beta$ & 1, 1 & adimensional & Exponentes de frenado de
+    asimilación y crecimiento; modelo de Eriksen. \\
+    $t_{p,\min}$ & 13 & d & Tiempo mínimo de desarrollo desde la eclosión;
+    equivale a 8.5~d desde el montaje (larvas de 4.5~d al sembrar). \\
+    $\delta_I$ & 5 & adimensional & Incremento relativo de biomasa entre
+    estadios; modelo de Eriksen. \\
+    $B_{\max,0}$ & 39.69 & mg~C & 90~mg de materia seca del archivo oficial,
+    multiplicados por $\delta_{C,B}=0.49$ y $\delta_O=0.9$. \\
+    $\delta_{L,B}$ & 0.1 & adimensional & Lípido asociado a la biomasa
+    estructural; Eriksen. \\
+    $\delta_{C,B}$ & 0.49 & adimensional & Fracción de carbono de la
+    estructura; Eriksen. \\
+    $\delta_{C,L}$ & 0.79 & adimensional & Fracción de carbono del lípido;
+    valor del archivo oficial (el artículo impreso reporta 0.74). \\
+    $\delta_O$ & 0.9 & adimensional & Fracción orgánica de la materia seca;
+    el resto corresponde a cenizas. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Parámetros fijos de las extensiones y de las conversiones.
+  Ninguno se estima en la calibración.}
+  \label{tab:s5-fijos}
+  \begin{tabular}{llp{1.8cm}p{6.8cm}}
+    \toprule
+    Parámetro & Valor & Unidad & Justificación \\
+    \midrule
+    $X_0$ & 1 & g~C & Biomasa microbiana inicial; fijada por
+    identificabilidad. \\
+    $Y_X$ & 0.4 & adimensional & Rendimiento de biomasa microbiana;
+    literatura de descomposición. \\
+    $Y_{Cmic}$ & 0.4 & adimensional & Rendimiento de CO$_2$ microbiano;
+    literatura de descomposición. \\
+    $K_{SM}$, $K_D$ & 50 & g~C & Semisaturaciones de Monod del lecho y del
+    acople; fijadas por identificabilidad. \\
+    $k_d$ & 0.05 & d$^{-1}$ & Respiración endógena microbiana; literatura. \\
+    $Q_{10}$ & 2 & adimensional & Sensibilidad térmica; convención
+    habitual. \\
+    $T_{\mathrm{ref}}$ & 25 & \textdegree C & Temperatura de referencia. \\
+    $\theta$, $K_\theta$ & 0.7, 0.15 & adimensional & Humedad del lecho y su
+    semisaturación; fijadas por falta de series temporales de humedad. \\
+    $f_{D1}$ & 1 & adimensional & Calidad de la dieta estándar, por
+    definición. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Parámetros calibrados: etapa, cotas y valores obtenidos. Los
+  valores en frontera se interpretan como límites del ajuste, no como
+  estimaciones puntuales precisas.}
+  \label{tab:s5-calibrados}
+  \begin{tabular}{llrrl}
+    \toprule
+    Parámetro & Etapa & Cota inferior & Cota superior & Valor (frontera) \\
+    \midrule
+    $\log_{10} k_{\mathrm{ref}}$ & 1 & $-3$ & $0$ & $k_{\mathrm{ref}} =
+    0.532$~d$^{-1}$ (no) \\
+    $\delta_{CS}$ & 1 & 0.05 & 0.95 & 0.950 (\textbf{superior}) \\
+    $a_{\max}$ & 2 & 1.0 & 1.5 & 1.500~d$^{-1}$ (\textbf{superior}) \\
+    $\rho$ & 2 & 0.5 & 15 & 14.99~mg~C~d$^{-1}$ (\textbf{superior}) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+El ajuste se realizó con mínimos cuadrados por región de confianza
+reflectante, desde cinco puntos de arranque por etapa, conservando la
+solución de menor costo. No se garantiza el óptimo global; esta limitación
+se declara como parte del protocolo.
+
+\subsection{Dimensiones del montaje y equivalencias de materia seca}
+\label{sup:montaje}
+
+El modelo utiliza el volumen geométrico solo como descripción del montaje; la
+conversión de carbono respirado a ppm/min emplea el volumen de aire efectivo:
+volumen geométrico aproximado de la cámara 13.8~L; volumen de aire efectivo
+$V_{\mathrm{aire}}=12.1$~L (el recipiente y su contenido desplazan
+aproximadamente 1.7~L); $N=700$~larvas por recipiente; $T=300.15$~K
+(27~\textdegree C); $P=101325$~Pa.
+
+Cada recipiente recibió 500~g de alimento fresco en $t=0$ y 250~g en
+$t=5$~d. Para cada carga $j$, la conversión a carbono disponible es
+\begin{equation*}
+M_{MS,j}=M_{\mathrm{fresco},j}\,f_{MS},
+\qquad
+\Delta D_{C,j}
+  =M_{MS,j}\,\delta_{C,\mathrm{alim}}\,\delta_{CS},
+\end{equation*}
+con $f_{MS}=0.863$ y $\delta_{C,\mathrm{alim}}=0.47$~g~C~g$^{-1}$~MS para
+D1. El Cuadro~\ref{tab:s6-alimento} resume las equivalencias; la última
+columna aplica la fracción degradable calibrada en la etapa~1.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Equivalencias de las cargas de alimento D1 por recipiente. El
+  carbono disponible aplica $\delta_{CS}=0.95$ al carbono total.}
+  \label{tab:s6-alimento}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Carga & Fresco (g) & Materia seca (g) & Carbono (g~C) &
+    Disponible (g~C) \\
+    \midrule
+    $t=0$~d & 500 & 431.50 & 202.805 & 192.66 \\
+    $t=5$~d & 250 & 215.75 & 101.403 & 96.33 \\
+    Total & 750 & 647.25 & 304.208 & 288.99 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Las condiciones iniciales se obtienen del peso fresco medio por larva al
+montaje, $PH_0 = 4.9$~mg, mediante el factor fijo $F_{MS}=0.325$:
+$X_{DW,0} = PH_0\,F_{MS} = 1.59$~mg~MS y, con los coeficientes del núcleo,
+$B_0 = X_{DW,0}\,\delta_{C,B}\,\delta_O = 0.702$~mg~C por larva. El estado
+inicial es una medición convertida, no un parámetro calibrado.
+
+\subsection{Incertidumbre del sensor y tratamiento de la saturación}
+\label{sup:incertidumbre}
+
+La especificación de $\pm 50$~ppm del sensor MH-410D se refiere a concentración,
+no directamente a la pendiente de concentración expresada en ppm/min. La
+propagación debe hacerse para cada cierre a partir de las lecturas utilizadas
+en el ajuste lineal.
+
+Sean $C_i$ las concentraciones en ppm y $t_i$ los tiempos en minutos del tramo
+lineal. La pendiente estimada con intercepto libre es
+\begin{align*}
+\widehat r
+  =\frac{\sum_{i=1}^{n}(t_i-\bar t)C_i}{S_{tt}},
+\qquad
+S_{tt}=\sum_{i=1}^{n}(t_i-\bar t)^2 .
+\end{align*}
+Si las lecturas tuvieran errores aleatorios independientes, de media cero y
+desviación estándar común $\sigma_C$, la incertidumbre estándar de la
+pendiente sería $\sigma_r=\sigma_C/\sqrt{S_{tt}}$. Solo bajo el supuesto
+adicional de que 50~ppm representa una desviación estándar independiente por
+lectura podría escribirse $\sigma_r=50/\sqrt{S_{tt}}$~ppm/min; la
+especificación de exactitud del fabricante no demuestra por sí misma ese
+supuesto.
+
+Si, de forma conservadora, $\pm 50$~ppm se interpreta como una cota de error
+aditivo que puede variar entre lecturas, el modelo lineal proporciona la cota
+\begin{align*}
+|\Delta\widehat r|
+  \leq 50\,\frac{\sum_{i=1}^{n}|t_i-\bar t|}{S_{tt}}
+  \qquad (\mathrm{ppm/min}),
+\end{align*}
+sin asignar una distribución probabilística al error. En el extremo opuesto,
+un sesgo aditivo constante durante todo el cierre modifica el intercepto pero
+se cancela en la pendiente. Estos dos casos muestran por qué no es válido
+convertir la especificación del sensor en una incertidumbre universal de la
+tasa sin declarar el modelo de error.
+
+Para los tres cierres técnicos de una misma unidad, la tasa reportada es la
+media de las tres pendientes; si fueran independientes, con incertidumbres
+$\sigma_{r,q}$, la incertidumbre de la media sería
+$\sigma_{\bar r}=\frac{1}{3}\sqrt{\sigma_{r,1}^2+\sigma_{r,2}^2+\sigma_{r,3}^2}$,
+que se reduce a $\sigma_r/\sqrt{3}$ cuando las tres son iguales. Esta
+reducción no se aplica a un sesgo instrumental compartido, y las réplicas
+técnicas no sustituyen réplicas biológicas independientes. El coeficiente
+$R^2$ mide la linealidad del tramo ajustado y tampoco sustituye la
+propagación de incertidumbre.
+
+En los cierres saturados no se calcula un intervalo simétrico alrededor de la
+pendiente: la lectura truncada proporciona una cota inferior de la emisión y
+se conserva el tratamiento censurado descrito en la calibración ---el residuo
+se anula cuando el modelo predice por encima de la cota y solo penaliza
+predicciones por debajo---. Este tratamiento evita interpretar como valor
+exacto una medición saturada, a costa de reducir la información que esos
+cierres aportan al ajuste. El peso de 25~ppm/min utilizado en el bloque de
+gas es una ponderación declarada del ajuste, no una estimación metrológica
+derivada de los $\pm 50$~ppm del sensor.

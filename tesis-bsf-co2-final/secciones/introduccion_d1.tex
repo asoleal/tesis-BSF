@@ -1,0 +1,54 @@
+% secciones/introduccion_d1.tex -- Introduccion (variante D1)
+
+La bioconversión de residuos orgánicos con \textit{Hermetia illucens} se ha
+consolidado como una vía de valorización: transforma desperdicios
+agroindustriales en biomasa rica en proteína para alimentación animal y un
+residuo estabilizado que devuelve materia orgánica al suelo. Su evaluación
+ambiental completa, sin embargo, exige contabilizar todo el carbono del
+sistema, incluido el que retorna a la atmósfera durante el proceso. En un
+contenedor de cría, la emisión de CO$_2$ medida mezcla dos respiraciones que
+ningún sensor separa: la de las larvas y la de la microbiota que degrada el
+alimento no consumido. La distinción no es un detalle para el balance de
+gases de efecto invernadero del proceso: la respiración larvaria es un costo
+metabólico del insecto productivo, mientras que la del lecho depende del
+manejo del sustrato; y atribuir el total medido a cada fuente no puede
+lograrse con la medición sola, sino que requiere un modelo mecanístico de
+ambas.
+
+El modelo dinámico de \textcite{eriksenDynamicModellingFeed2022} es hoy la
+descripción más completa de la respiración larvaria: deriva la producción de
+CO$_2$ de la fisiología del insecto ---asimilación, crecimiento y
+acumulación de lípidos--- con cierre de carbono, y reproduce trayectorias de
+emisión bajo las condiciones en que fue desarrollado. Sin embargo, esas
+reproducciones emplean los mismos escenarios con que se parametrizó, por lo
+que no constituyen una validación independiente; y el modelo no representa
+la degradación microbiana del sustrato, una fuente ineludible en un lote
+real. Los estudios de emisión en reactores con \textit{H.~illucens}
+confirman que la señal de cámara mezcla ambas fuentes
+\parencite{ermolaevGreenhouseGasEmissions2019,parodiBioconversionEfficienciesGreenhouse2020a}.
+
+Este estudio evalúa esa separación de fuentes en un lote con dieta estándar,
+las condiciones para las que el núcleo de referencia fue parametrizado. El
+modelo propuesto es dinámico y mecanístico: conserva el núcleo fisiológico de
+\textcite{eriksenDynamicModellingFeed2022} y agrega un lecho microbiano con
+cinética de \textcite{monodGrowthBacterialCultures1949} y limitación de la
+asimilación por disponibilidad de alimento. La elección de Monod para el
+lecho obedece a parsimonia: un
+compartimento DEB bacteriano añadiría estados de reserva y estructura que,
+con las mediciones disponibles (CO$_2$ de cámara, biomasa larvaria y
+carbono del sustrato), no serían identificables.
+
+Dos preguntas guían el estudio: (i)~si el modelo de referencia, con sus
+parámetros originales y sin reajuste, reproduce las tasas de CO$_2$ y el
+crecimiento observados en dieta estándar, y con qué error; y (ii)~cuánto
+mejora ese desempeño al agregar el lecho microbiano y el acople con el
+alimento. Para responderlas, el modelo se calibró en dos etapas
+secuenciales ---el lecho contra controles sin larvas, y luego el núcleo y
+el acople contra gas y crecimiento--- y se comparó contra la línea base E0,
+que transfiere los parámetros de Eriksen sin reajuste. La evaluación se
+restringe a la fase larvaria, la única medida experimentalmente. La
+contribución del estudio es doble: una evaluación independiente del modelo
+de referencia en las condiciones para las que fue desarrollado, y una
+extensión parsimoniosa que separa la respiración microbiana del lecho de
+la larvaria, declarando explícitamente los límites de lo que estos datos
+permiten concluir.

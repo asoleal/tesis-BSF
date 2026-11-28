@@ -1,0 +1,242 @@
+% secciones/resultados.tex -- Sección 3: Resultados
+
+\subsection{Verificación de la implementación}
+\label{sec:verificacion}
+
+Antes de la calibración, la implementación del núcleo larvario se verificó contra el archivo de modelación publicado por \textcite{eriksenDynamicModellingFeed2022} como material suplementario, mediante comparación fórmula a fórmula. Las dos divergencias encontradas entre sus ecuaciones impresas y su propio archivo ---y la decisión de replicar el archivo--- se documentan en el Material Suplementario (sec.~\ref{sup:correspondencia}). Esta verificación garantiza que el código implementa el modelo de referencia tal como su autor lo opera numéricamente; su transferibilidad al sistema experimental de este estudio es lo que las secciones siguientes evalúan.
+
+\subsection{Ajuste de calibración}
+\label{sec:ajuste}
+
+Antes de analizar los tratamientos, los controles sin larvas mostraron una emisión no larvaria persistente asociada al lecho: las tasas observadas estuvieron entre 52.95 y 108.02~ppm/min y aumentaron con el tiempo en ambas dietas. El módulo microbiano reprodujo su orden de magnitud y tendencia, con un RMSE de 14.43~ppm/min (20.9~\% de la media observada, 69.03~ppm/min), aunque subestimó seis de las siete observaciones. Estos controles se emplearon para calibrar la fuente microbiana y no constituyen una validación independiente de su cinética.
+
+El modelo se calibró en tres etapas desacopladas (sec.~\ref{sec:calibracion}). Para interpretar los resultados se distinguen tres configuraciones, definidas en la calibración. E0 es el modelo de referencia de \textcite{eriksenDynamicModellingFeed2022}: contiene únicamente el núcleo larvario, sin lecho microbiano ni acople con el alimento, y conserva sus parámetros originales. S es el modelo completo de este estudio ---núcleo recalibrado, acople con el alimento y lecho microbiano--- pero con el pastoreo anulado ($\gamma = 0$). C es el modelo completo con pastoreo activo, obtenido mediante las tres etapas de calibración. 
+
+\paragraph{Comparación con el modelo de referencia.}
+Para cuantificar el aporte del lecho microbiano, se compararon las predicciones del modelo completo (C) contra el núcleo larvario de \textcite{eriksenDynamicModellingFeed2022} sin extensión (E0). En los tratamientos, ambas configuraciones producen RMSE similares (Tabla~\ref{tab:comparacion_E0_C}), porque la emisión larvaria domina la señal. La diferencia aparece en los controles sin larvas: E0 predice cero CO$_2$, con RMSE de 68--74~ppm/min, mientras que C reproduce las emisiones del lecho microbiano con RMSE de 7.3--7.8~ppm/min. El lecho es, por tanto, indispensable para cerrar el balance de carbono en ausencia de larvas, aunque su contribución relativa en los tratamientos es menor que la larvaria.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Comparación del modelo completo (C) contra el núcleo de referencia (E0). RMSE en ppm/min.}
+  \label{tab:comparacion_E0_C}
+  \begin{tabular}{lcccc}
+    \toprule
+    Configuración & Control D1 & Control D4 & Tratamiento D1 & Tratamiento D4 \\
+    \midrule
+    E0 (Eriksen puro) & 67.64 & 74.27 & 122.75 & 278.75 \\
+    C (completo) & \textbf{7.31} & \textbf{7.79} & 122.75 & 279.92 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+El contraste E0--S combina la recalibración del núcleo, el acople con el alimento, el lecho y el módulo de prepupa; por tanto, no aísla el efecto del lecho. En cambio, S y C comparten estructura y parámetros, salvo $\gamma$, de modo que su comparación acota el efecto del pastoreo dentro del modelo.
+
+La emisión observada en los ocho cierres varía entre 79.11 y 670.56~ppm/min, con una media de 317.20~ppm/min. Frente a esa referencia, el RMSE censurado de E0 es 180.53~ppm/min, equivalente al 56.9~\% de la media observada. La configuración S, que combina la recalibración del núcleo y las extensiones estructurales pero anula el pastoreo, empeora el ajuste respecto de E0: S alcanza 435.31~ppm/min, es decir, el 137.2~\% de la media. Al activar el pastoreo, C reduce el error a 86.41~ppm/min, equivalente al 27.2~\% de la media y dentro del criterio de aceptación declarado. Esto representa una reducción del 52.1~\% frente a E0 y del 80.2~\% frente a S. El error se denomina censurado porque los cuatro cierres saturados solo penalizan al modelo cuando su predicción queda por debajo de la cota observada.
+
+El ajuste del crecimiento presenta un comportamiento distinto. En los diez puntos utilizados para calibrar, correspondientes a los días 0--8, el peso fresco medio observado es 102.7~mg por larva y el RMSE de C es 36.2~mg, equivalente al 35.2~\%. El modelo reproduce la forma general de las curvas, pero con dos desajustes sistemáticos: subestima el crecimiento temprano del día~4 ---31~\% en D1 y 57~\% en D4--- y sobreestima el pico del día~8 ---32~\% en D1 y 24~\% en D4---. En los cuatro puntos tardíos, evaluados con los parámetros finales de prepupa, el RMSE es 68.95~mg, equivalente al 43.1~\% de la media observada (159.83~mg). Se reporta por separado del bloque temprano para no concatenar predicciones de etapas de calibración distintas como si fueran una única salida global verificada. Por tanto, el bloque de gas cumple el criterio de aceptación, mientras que el crecimiento se utiliza como restricción fisiológica del ajuste y no como una predicción precisa punto por punto.
+
+El Cuadro~\ref{tab:cierres} permite examinar el gas cierre por cierre. En los cuatro no saturados, donde la comparación es completa, el patrón es consistente: E0 permanece aproximadamente entre 256 y 331~ppm/min y no reproduce el descenso de D4 desde 228.52 hasta 79.11~ppm/min. S sobreestima fuertemente la fase tardía, con 592.50 y 1065.71~ppm/min frente a 104.11 y 79.11 observados. C sigue la dirección del descenso: sus errores relativos son 6.5~\% en D1 día~10, 31.9~\% en D4 día~6, 49.7~\% en D4 día~10 y 98.3~\% en D4 día~14. Este último punto conserva un error grande en porcentaje y una diferencia absoluta de 77.8~ppm/min; sin pastoreo, esa diferencia es de 986.6~ppm/min. La mejora de 12.7 veces describe la comparación entre configuraciones, no la incertidumbre instrumental. Además, C sobreestima los cuatro cierres no saturados, de modo que el RMSE global no representa una banda uniforme de error individual.
+
+La Figura~\ref{fig:propios} presenta la descomposición de C en respiración larvaria y microbiana como una atribución interna del modelo, no como una separación medida experimentalmente. En ausencia de pastoreo, el componente microbiano puede alcanzar 622.3~ppm/min en D1 día~10 y dominar la fase tardía. En C, el flujo de pastoreo limita la acumulación de biomasa microbiana y evita ese crecimiento desproporcionado. El pastoreo no elimina la fuente microbiana: la mantiene dentro de una magnitud compatible con las observaciones.
+
+El Cuadro~\ref{tab:calibrados} reporta los parámetros estimados. Una estimaci\'{o}n alcanz\'{o} una frontera de b\'{u}squeda: $k_{\mathrm{ref}}$ en ambas dietas alcanz\'{o} el l\'{\i}mite superior. Los dem\'{a}s par\'{a}metros quedaron en el interior de sus cotas. El valor de $k_{\mathrm{ref}}$ se interpreta como un l\'{\i}mite del ajuste y no como una estimaci\'{o}n puntual precisa.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \caption{Cierres de gas del experimento propio: observaciones, predicciones de las tres configuraciones, errores relativos y mejora del modelo completo respecto al modelo sin pastoreo. Los valores precedidos de $\geq$ son cotas inferiores por saturaci\'{o}n del sensor. El error relativo es la diferencia entre predicci\'{o}n y observaci\'{o}n, dividida por la observaci\'{o}n y multiplicada por 100. La columna `Mejora vs S' reporta el cociente del error absoluto de S entre el de C.}
+  \label{tab:cierres}
+  \begin{tabular}{llrrrrrrrrrl}
+    \toprule
+    Dieta & D\'{\i}a & Observado & E0 & err E0 & S & err S & C & err C & $\Delta$ abs. C & Mejora vs S & Sat. \\
+    \midrule
+    D1 & 6  & $\geq 670.56$ & 286.72 & cota & 622.68  & cota & 367.25  & cota & --- & --- & s\'{\i} \\
+    D1 & 6  & $\geq 474.23$ & 286.72 & cota & 622.68  & cota & 367.25  & cota & --- & --- & s\'{\i} \\
+    D1 & 8  & $\geq 311.82$ & 342.00 & cota & 796.29  & cota & 387.48  & cota & --- & --- & s\'{\i} \\
+    D1 & 10 & 285.57        & 348.03 & +21.9 & 993.16  & +247.8 & 369.32  & +29.3 & 83.8 & 7.6$\times$ & no \\
+    D4 & 6  & 228.52        & 145.70 & -36.2 & 401.01  & +75.5 & 240.60  & +5.3 & 12.1 & 13.2$\times$ & no \\
+    D4 & 8  & $\geq 383.67$ & 193.80 & cota & 588.26  & cota & 260.07  & cota & --- & --- & s\'{\i} \\
+    D4 & 10 & 104.11        & 240.86 & +131.3 & 777.70  & +647.0 & 294.97  & +183.3 & 190.9 & 2.5$\times$ & no \\
+    D4 & 14 & 79.11         & 270.10 & +241.4 & 997.53  & +1161.0 & 271.87 & +243.7 & 192.8 & 3.8$\times$ & no \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent \footnotesize Nota: S corresponde al modelo completo con pastoreo anulado,
+$\gamma = 0$. El error de f\'{a}brica del sensor MH-410D, $\pm 50$~ppm, se refiere
+a concentraci\'{o}n y no equivale a una incertidumbre de $\pm 50$~ppm/min. Su
+propagaci\'{o}n a cada pendiente depende de los tiempos de lectura y del car\'{a}cter
+sistem\'{a}tico o aleatorio del error, como se detalla en la
+sec.~\ref{sup:incertidumbre}; por ello no se expresa como un porcentaje
+directo de la tasa m\'{a}s baja. El peso de 25~ppm/min usado en el ajuste es una
+ponderaci\'{o}n declarada, no un intervalo metrol\'{o}gico. La mejora del modelo se
+lee en la reducci\'{o}n del RMSE conjunto y en la contenci\'{o}n de la fase tard\'{\i}a, no
+en el acierto punto por punto de cierres pr\'{o}ximos al l\'{\i}mite del sensor. El
+RMSE censurado conjunto es: E0 = 82.72, S = 516.93 y C =
+362.26~ppm/min.\par
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figuras/datos_propios_modelos.pdf}
+  \caption{Datos propios. Paneles superiores: E0 y C frente a los cierres observados. Paneles inferiores: descomposición de C en sus componentes larvario y microbiano. Los triángulos vacíos representan cotas inferiores por saturación del sensor.}
+  \label{fig:propios}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Síntesis del desempeño por conjunto de datos. Los porcentajes asociados con un RMSE usan como denominador la media observada del bloque correspondiente. La última columna aplica los criterios operativos declarados en la sec.~\ref{sec:calibracion}; no constituye una prueba estadística de superioridad.}
+  \label{tab:externa}
+  \begin{tabular}{p{2.8cm}p{2.1cm}p{2.2cm}p{2.6cm}p{1.2cm}p{2.1cm}}
+    \toprule
+    Conjunto y métrica & E0: sin lecho & Lecho sin pastoreo & C: lecho con pastoreo & Criterio & Interpretación \\
+    \midrule
+    Propios: calibración, RMSE censurado & 180.53 (56.9~\%) & S: 435.31 (137.2~\%) & \textbf{86.41 (27.2~\%)} & $<$30~\% & C aceptable \\
+    Propios: evaluación cruzada agregada, RMSE censurado & 180.53 (56.9~\%) & A: 575.47 (181.4~\%) & 130.97 (41.3~\%) & $<$50~\% & C: alcance híbrido \\
+    Ermolaev: acumulado al día~14, g/kg FW & 93.5 ($+1.2$~\%) & 122.6 ($+32.7$~\%) & Nivel A: 108.9 ($+17.9$~\%); nivel B: 91.9 ($-0.5$~\%) & $\pm 25$~\% & E0 y C, nivel A: dentro; C, nivel B: interpolación \\
+    Ermolaev: RMSE de flujos, mg/min & 0.65 (12.1~\%) & 2.06 (38.3~\%) & Nivel A: 1.66 (30.8~\%); nivel B: 0.05 (0.9~\%) & $<$15~\% & C, nivel A: fuera; C, nivel B: $n=p$ \\
+    Schøn: total de CO$_2$, cuatro dietas & 17.33~L en las cuatro & Errores de $+8$ a $+71$~\% & \textbf{Errores de $-6$ a $+44$~\%} & $\pm 25$~\% & E0: nivel A; C: nivel B, 3/4 \\
+    Eriksen: verificación del núcleo & 54/60 métricas (90~\%) & No aplica & No aplica & $>$80~\% & Verificado \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+
+\subsection{Atribución y alcance de la evaluación cruzada}
+\label{sec:atribucion}
+
+La comparación de las cuatro configuraciones definidas en la sec.~\ref{sec:calibracion} se evaluó mediante validación cruzada interna agrupada por dieta y día. En C, los parámetros de prepupa no se recalibraron por pliegue, sino que se conservaron los valores globales ajustados con todos los datos tardíos. En consecuencia, solo el componente temprano de C conserva independencia respecto del ajuste paramétrico; sus tres cierres tardíos y el resultado agregado no son completamente fuera de calibración. El Cuadro~\ref{tab:cv} presenta el agregado y el desglose por periodo.
+
+En el agregado, C presenta 130.97~ppm/min, una reducción del 27.4~\% frente a E0; en los cuatro cierres no saturados, los valores son 125.74 y 146.81~ppm/min, una reducción del 14.3~\%. R alcanza 164.41~ppm/min y A, 575.47~ppm/min; este último valor refleja principalmente la sobreestimación tardía del lecho sin acople ni pastoreo. Estas cifras se conservan como síntesis del protocolo aplicado, pero el agregado de C es híbrido y no evidencia completamente fuera de muestra. Los parámetros de C permanecen relativamente estables entre pliegues ---$a_{\max}$ entre 1.47 y 1.50, y $\gamma$ entre 0.48 y 0.69---, aunque algunos pliegues alcanzan fronteras de búsqueda.
+
+El desglose por periodo modifica la interpretación predictiva. En los cinco cierres tempranos, cuatro de ellos saturados, A presenta el menor RMSE censurado: 122.87~ppm/min, frente a 147.06 de C. El único cierre exacto temprano favorece a E0, con 39.26~ppm/min, pero $n=1$ no permite una conclusión robusta. En los tres cierres tardíos, C alcanza 98.50~ppm/min frente a 168.00 de E0, una reducción del 41.4~\%; sin embargo, esos cierres participaron en la calibración global de prepupa. Por tanto, los resultados no demuestran superioridad predictiva general de ninguna configuración.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Evaluación cruzada interna agregada y por periodo. Los dos RMSE se expresan en ppm/min. El bloque temprano contiene cinco cierres, cuatro saturados y uno exacto; el tardío contiene tres cierres exactos. En C, los resultados tardíos y agregados dependen de parámetros de prepupa ajustados con todos los datos tardíos. La cobertura se refiere a los cuatro saturados tempranos.}
+  \label{tab:cv}
+  \begin{tabular}{llrrl}
+    \toprule
+    Periodo & Configuración & RMSE cens. & RMSE exacto & Cobertura sat. \\
+    \midrule
+    Agregado & E0: referencia & 180.53 & 146.81 & 1/4 \\
+    Agregado & R: núcleo recalibrado & 164.41 & 160.63 & 2/4 \\
+    Agregado & A: lecho sin acople & 575.47 & 808.89 & 3/4 \\
+    Agregado & C: modelo completo & 130.97 & 125.74 & 1/4 \\
+    \midrule
+    Temprano & E0: referencia & 187.65 & 39.26 & 1/4 \\
+    Temprano & R: núcleo recalibrado & 179.78 & 220.37 & 2/4 \\
+    Temprano & A: lecho sin acople & 122.87 & 208.32 & 3/4 \\
+    Temprano & C: modelo completo & 147.06 & 184.75 & 1/4 \\
+    \midrule
+    Tardío & E0: referencia & 168.00 & 168.00 & --- \\
+    Tardío & R: núcleo recalibrado & 134.95 & 134.95 & --- \\
+    Tardío & A: lecho sin acople & 926.25 & 926.25 & --- \\
+    Tardío & C: modelo completo & 98.50 & 98.50 & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Incertidumbre de la mejora}
+\label{sec:bootstrap}
+
+La incertidumbre se estimó remuestreando 5000 veces las predicciones de la evaluación cruzada, agrupadas por dieta y día. Para C, la reducción del RMSE censurado frente a E0 tiene una mediana de 27.7~\%, un intervalo percentil de $(-42.8, 46.0)$~\% y es positiva en el 90.9~\% de los remuestreos. El RMSE censurado de C tiene una mediana de 130.97~ppm/min y percentiles de 64.5 y 168.9~ppm/min. Como el remuestreo agrega los componentes temprano y tardío, hereda la dependencia de los resultados tardíos respecto de la calibración global de prepupa y no la corrige. Estos intervalos describen la estabilidad frente al remuestreo de siete días de medición, no una validación independiente; la fracción de mejoras positivas tampoco debe interpretarse como una probabilidad de superioridad.
+
+\subsection{Sensibilidad local}
+\label{sec:sensibilidad}
+
+La sensibilidad local se evaluó perturbando individualmente $a_{\max}$, $\rho$, $f_{D4}$ y los parámetros microbianos $k_{\mathrm{ref}}$ y $\delta_{CS}$ de cada dieta, con perturbaciones de $\pm 10$~\% ---solo hacia el interior en las fronteras--- y los demás parámetros fijos. Los acumulados de CO$_2$ dependieron principalmente del núcleo larvario: reducir $a_{\max}$ un 10~\% disminuyó el total un 9.75~\% ---8.16~\% en D1 y 12.07~\% en D4--- y aumentó el RMSE censurado en 11.40~ppm/min. Perturbar $f_{D4}$ cambió el acumulado de D4 entre $-12.07$ y $+11.32$~\%, y el total entre $-4.92$ y $+4.62$~\%; su efecto sobre el ajuste fue asimétrico: aumentarla un 10~\% elevó el RMSE en 23.68~ppm/min, mientras que reducirla un 10~\% solo lo disminuyó en 0.31~ppm/min. En contraste, $\rho$ modificó el acumulado total en menos de 0.44~\%, y los parámetros microbianos en menos de 0.17~\%; sus efectos máximos sobre el RMSE fueron 2.43 y 0.09~ppm/min, respectivamente. Esta sensibilidad local complementa la comparación estructural entre E0, S y C, pero no mide por sí sola la importancia del lecho.
+
+\subsection{Validación externa}
+\label{sec:externa}
+
+El protocolo de dos niveles descrito en el Material Suplementario (sec.~\ref{sup:externa}) se aplicó a \textcite{ermolaevGreenhouseGasEmissions2019}: 700 larvas sobre residuos de comida a 28~\textdegree C y alimentación por pulsos. Sin ajustar parámetros, E0 reproduce el acumulado del día~14 ---93.5 frente a $92.4 \pm 14.5$~g/kg FW--- y subestima la biomasa final en un 7~\%; su RMSE de flujos es 0.65~mg/min en transferencia pura. En ese mismo nivel A, C alcanza un acumulado de 108.9~g/kg FW ($+17.9$~\%), dentro del margen del $\pm 25$~\%, pero su RMSE de flujos es 1.66~mg/min (30.8~\% de la media observada), fuera del criterio del 15~\%. Por tanto, la transferencia pura de C reproduce el total dentro del margen, pero no la dinámica con la aceptación de E0. El nivel B reajusta $(f,t_{p,\min},\rho,B_{\max,0})$ contra tres tasas y un acumulado; por tanto, $n=p$ y el ajuste es una interpolación, no una validación predictiva independiente. Con ajuste mínimo de nivel B, eliminar el pastoreo eleva el acumulado a 122.6~g/kg FW ($+32.7$~\%) y el RMSE de flujos a 2.06~mg/min. Transferir el pastoreo reduce esos valores a 91.9~g/kg FW ($-0.5$~\%) y 0.05~mg/min. Este mejor ajuste del gas subestima la biomasa final ---58.7 frente a 101.9~mg~MS/larva---, un compromiso que se declara explícitamente. El reajuste estima $f = 0.741$, mientras que $\rho$ y $B_{\max,0}$ permanecen próximos a los valores obtenidos con los datos propios.
+
+En Schøn, el nivel B reajusta $f$ por dieta contra las curvas horarias; por tanto, sus resultados representan transferencia condicionada a un ajuste local y no predicción pura. E0 asigna 17.33~L de CO$_2$ a las cuatro dietas porque carece de un mecanismo que represente su calidad. El modelo con lecho pero sin pastoreo sobreestima los totales entre un 8 y un 71~\%; con pastoreo, los errores quedan entre $-6$ y $+44$~\%, con tres de cuatro dietas dentro del $\pm 25$~\%. El pastoreo reduce los totales entre un 13 y un 15~\%, y el ajuste recupera el orden decreciente de $f$ con la relación proteína:carbohidrato. La dieta más pobre permanece fuera del margen y constituye un límite de transferibilidad. El Cuadro~\ref{tab:externa} resume estos resultados junto con los obtenidos en los datos propios y en la verificación del núcleo.
+
+\subsection{Límites declarados}
+\label{sec:limites}
+
+Se declaran cuatro límites. Primero, la cobertura de las cotas saturadas de C es 1/4: en tres de los cuatro cierres saturados el modelo predice por debajo de la cota observada, de modo que la reducción del RMSE censurado no implica que todas las predicciones superen los límites instrumentales. Segundo, la evidencia tardía no es independiente: los cierres tardíos de gas participaron en la etapa~2 y los tres cierres exactos tardíos intervinieron en la calibración global de prepupa; además, en los días 10 y 14 el modelo todavía sobreestima el peso larvario, con residuos de $+113$, $+46$, $+63$ y $+14$~mg en D1-10, D1-14, D4-10 y D4-14, respectivamente. Tercero, cinco estimaciones alcanzaron fronteras de búsqueda y deben interpretarse como límites del ajuste. Cuarto, la validación externa no es uniformemente satisfactoria: el ajuste de Ermolaev mejora el gas a costa de subestimar la biomasa, y en Schøn la dieta más pobre queda fuera del margen declarado.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \caption{Cierres de gas del experimento propio: observaciones, predicciones de las tres configuraciones y errores relativos. Los valores precedidos de $\geq$ son cotas inferiores por saturaci\'{o}n del sensor.}
+  \label{tab:cierres}
+  \begin{tabular}{llrrrrrrrrrl}
+    \toprule
+    Dieta & D\'{\i}a & Observado & E0 & err E0 & S & err S & C & err C & $\Delta$ abs. C & Mejora vs S & Sat. \\
+    \midrule
+    D1 & 6  & $\geq 670.56$ & 286.72 & cota & 622.68  & cota & 367.25  & cota & --- & --- & s\'{\i} \\
+    D1 & 6  & $\geq 474.23$ & 286.72 & cota & 622.68  & cota & 367.25  & cota & --- & --- & s\'{\i} \\
+    D1 & 8  & $\geq 311.82$ & 342.00 & cota & 796.29  & cota & 387.48  & cota & --- & --- & s\'{\i} \\
+    D1 & 10 & 285.57        & 348.03 & +21.9 & 993.16  & +247.8 & 369.32  & +29.3 & 83.8 & 8.5$\times$ & no \\
+    D4 & 6  & 228.52        & 145.70 & -36.2 & 401.01  & +75.5 & 240.60  & +5.3 & 12.1 & 14.3$\times$ & no \\
+    D4 & 8  & $\geq 383.67$ & 193.80 & cota & 588.26  & cota & 260.07  & cota & --- & --- & s\'{\i} \\
+    D4 & 10 & 104.11        & 240.86 & +131.3 & 777.70  & +647.0 & 294.97  & +183.3 & 190.9 & 3.5$\times$ & no \\
+    D4 & 14 & 79.11         & 270.10 & +241.4 & 997.53  & +1161.0 & 271.87 & +243.7 & 192.8 & 4.8$\times$ & no \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent \footnotesize Nota: S corresponde al modelo completo con pastoreo anulado,
+$\gamma = 0$. El RMSE censurado de tratamientos es: E0 = 91.41, S = 515.54 y C =
+103.96~ppm/min. El RMSE agregado (controles + tratamientos) es: E0 = 82.72, S = 516.93 y C = 362.26~ppm/min.\par
+
+\noindent \footnotesize Nota: S corresponde al modelo completo con pastoreo anulado,
+$\gamma = 0$. El RMSE censurado de tratamientos es: E0 = 91.41, S = 515.54 y C =
+103.96~ppm/min. El RMSE agregado (controles + tratamientos) es: E0 = 82.72, S = 516.93 y C = 362.26~ppm/min.\par
+\section{Validaci\'{o}n externa}
+\label{sec:validacion}
+
+Para evaluar la capacidad predictiva del modelo m\'{a}s all\'{a} de los datos de
+calibraci\'{o}n, se valid\'{o} contra dos conjuntos independientes: Ermolaev et~al.
+\parencite{ermolaevGreenhouseGasEmissions2019} (batch con pulsos de
+\textit{food waste}, 28~$^{\circ}$C, 14~d\'{i}as) y Sch{\o}n et~al.
+\parencite{schonUsingGasExchange2026} (lotes \'{u}nicos con dietas de
+diferente ratio prote\'{i}na:carbohidrato, 27~$^{\circ}$C, 7~d\'{i}as).
+
+\paragraph{Ermolaev et~al. (2019).}
+El modelo Eriksen puro (E0) reprodujo las tres tasas puntuales y el acumulado
+con error $<3$\,\% al ajustar \'{u}nicamente el factor de calidad de la dieta
+($f_{\text{dieta}}=1.002$). El modelo completo (C) dio resultado equivalente
+($f_{\text{dieta}}=0.965$), lo que indica que, en este escenario, el n\'{u}cleo
+larvario domina la emisi\'{o}n y la extensi\'{o}n microbiana es secundaria
+(Fig.~\ref{fig:validacion_ermolaev}).
+
+\paragraph{Sch{\o}n et~al. (2026).}
+Contra las curvas horarias de VCO$_{2}$ de cuatro dietas (REF, P:C 1:3, 1:5,
+1:9), ambas configuraciones reprodujeron el ordenamiento por calidad
+($f_{\text{REF}} > f_{1:3} > f_{1:5} > f_{1:9}$). El modelo completo redujo el
+error de VCO$_{2}$ total respecto a E0 en REF, 1:3 y 1:5 (de 13--14\,\% a
+2--6\,\%), pero sobreestim\'{o} en 1:9 (+18\,\%). Este patr\'{o}n sugiere que el
+m\'{o}dulo microbiano mejora la predicci\'{o}n en dietas de calidad
+media--alta, pero en dietas extremadamente pobres el balance
+lip\'{i}dico--proteico excede el alcance del n\'{u}cleo
+(Fig.~\ref{fig:validacion_schon}).
+
+\paragraph{S\'{i}ntesis.}
+La validaci\'{o}n externa confirma que el n\'{u}cleo de Eriksen, con
+par\'{a}metros transferidos sin reajuste, generaliza a escenarios de batch con
+pulsos. La extensi\'{o}n microbiana aporta valor predictivo en dietas de calidad
+intermedia, pero su utilidad disminuye cuando la larva opera cerca de su l\'{i}mite
+fisiol\'{o}gico (dieta 1:9) o cuando la emisi\'{o}n larvaria domina
+estrepitosamente (Ermolaev).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.49\textwidth]{figuras/validacion_ermolaev_E0_vs_C}
+  \includegraphics[width=0.49\textwidth]{figuras/validacion_schon_E0_vs_C}
+  \caption{Validaci\'{o}n externa. Izquierda: Ermolaev et~al. (2019), tratamiento
+  L; derecha: Sch{\o}n et~al. (2026), cuatro dietas P:C.}
+  \label{fig:validacion_ermolaev}
+\end{figure}
