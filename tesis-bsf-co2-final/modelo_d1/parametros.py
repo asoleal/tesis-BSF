@@ -30,10 +30,11 @@ class ParametrosEriksen:
     delta_CL: float = 0.79  # fraccion de carbono del lipido [-]
     delta_O: float = 0.9    # fraccion organica de la materia seca [-]
 
-    # Variante de suavizado: aplica el frenado logistico tambien en el
-    # instar 5, haciendo continua la transicion 5->6 (por defecto no,
-    # para conservar el Eriksen original).
-    freno_continuo: bool = False
+    # Continuidad del proceso: el frenado logistico aplica tambien en el
+    # instar 5, haciendo continua la transicion 5->6. Se aplica a TODO el
+    # nucleo (E0 y C) y se declara como modificacion del modelo de referencia.
+    # Con False se recupera el Eriksen original por tramos.
+    freno_continuo: bool = True
 
     # --- De referencia en Eriksen; se recalibran en la etapa 2 ---
     amax: float = 1.0       # asimilacion maxima especifica [d^-1]

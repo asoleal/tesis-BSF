@@ -10,8 +10,9 @@ la implementación conserva el carbono. Para ello se simuló el núcleo durante
 14~días con los parámetros originales y el peso inicial medido (4.9~mg frescos
 por larva), y se integraron en el tiempo sus tres flujos de destino: crecimiento
 estructural, depósito lipídico y respiración. Cada flujo acumulado, expresado
-como fracción del carbono asimilado total, dio estructura (29.9~\%), lípidos
-(26.5~\%) y CO$_2$ (43.7~\%), con un error de cierre del balance de 0.002~\%.
+como fracción del carbono asimilado total, dio estructura (30.3~\%), lípidos
+(26.2~\%) y CO$_2$ (43.4~\%), con un error de cierre del balance inferior a
+0.001~\%.
 Estos porcentajes son salidas del modelo, no mediciones experimentales.
 Los parámetros heredados sin reajuste y las convenciones
 de tiempo y unidades se detallan en el Material Suplementario.
@@ -51,17 +52,18 @@ día~4) y sobreestima el final ($+36$~\% en el día~10), con un RMSE de
 Como línea base, el modelo de \textcite{eriksenDynamicModellingFeed2022} se
 aplicó a D1 sin ninguna recalibración ni extensión (configuración E0):
 parámetros originales, sin lecho microbiano y sin acople con el alimento,
-con el estado inicial tomado de las pesadas del día~0. E0 reprodujo la cota
-saturada del día~8 (341.42 frente a $\geq 311.82$~ppm/min) y el cierre
-exacto del día~10 con un error de $+14.9$~\%, pero quedó por debajo de la
-cota del día~6 (296.03 frente a $\geq 474.23$~ppm/min). Su RMSE censurado
-fue 105.77~ppm/min, equivalente al 29.6~\% de la media observada: dentro del
-criterio de aceptación declarado, pero sin margen.
+con el estado inicial tomado de las pesadas del día~0 y con la misma
+modificación de continuidad del núcleo. E0 reprodujo la cota
+saturada del día~8 (337.07 frente a $\geq 311.82$~ppm/min) y el cierre
+exacto del día~10 con un error de $+15.6$~\%, pero quedó por debajo de la
+cota del día~6 (278.84 frente a $\geq 474.23$~ppm/min). Su RMSE censurado
+fue 115.72~ppm/min, equivalente al 32.4~\% de la media observada:
+ligeramente por encima del criterio de aceptación declarado del 30~\%.
 
 \paragraph{Comparación con el modelo de referencia.}
 El Cuadro~\ref{tab:e0_c_d1} compara ambas configuraciones cierre a cierre.
-El modelo completo redujo el RMSE censurado de gas en un 89~\% (de 105.77 a
-12.12~ppm/min) y el error del único cierre exacto de $+14.9$ a $-5.5$~\%.
+El modelo completo redujo el RMSE censurado de gas en un 90~\% (de 115.72 a
+12.12~ppm/min) y el error del único cierre exacto de $+15.6$ a $-5.5$~\%.
 Ninguna configuración
 alcanzó la cota saturada del día~6 ---aunque el modelo completo quedó a un
 2.9~\% por debajo---: la emisión temprana observada excede lo
@@ -91,11 +93,11 @@ observados.
     \toprule
     Día larvario & Observado (ppm/min) & E0 (ppm/min) & C (ppm/min) \\
     \midrule
-    6 (saturado) & $\geq 474.23$ & 296.03 & 460.24 \\
-    8 (saturado) & $\geq 311.82$ & 341.42 & 475.91 \\
-    10 (exacto)  & 285.57 & 328.11 ($+14.9$~\%) & 269.93 ($-5.5$~\%) \\
+    6 (saturado) & $\geq 474.23$ & 278.84 & 460.24 \\
+    8 (saturado) & $\geq 311.82$ & 337.07 & 475.91 \\
+    10 (exacto)  & 285.57 & 330.24 ($+15.6$~\%) & 269.93 ($-5.5$~\%) \\
     \midrule
-    RMSE censurado & --- & 105.77 (29.6~\%) & 12.12 (3.4~\%) \\
+    RMSE censurado & --- & 115.72 (32.4~\%) & 12.12 (3.4~\%) \\
     \bottomrule
   \end{tabular}
 \end{table}
