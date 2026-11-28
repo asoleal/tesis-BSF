@@ -47,8 +47,7 @@ ARRANQUES = [(0.0, -1.3, 0.3), (0.5, -2.0, 0.5), (-0.5, -0.5, 0.2),
 
 
 def factores(p: ParametrosLecho):
-    fT = p.Q10 ** ((T_CAMARA_C - p.T_ref_C) / 10.0)
-    return fT * p.theta / (p.K_theta + p.theta)
+    return 1.0  # sin correcciones: T y humedad constantes y medidas
 
 
 def rhs_2pools(t, y, k_F, k_S, f_F, con_larvas):

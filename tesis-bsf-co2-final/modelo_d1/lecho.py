@@ -6,6 +6,10 @@ la conversion se hace en el acople, bloque 11).
 Cinetica Monod sobre el carbono disponible D_C, con biomasa
 microbiana X creciente y respiracion endogena. Calibrado contra
 los controles sin larvas (etapa 1).
+
+Sin factores de temperatura ni humedad: ambas fueron medidas y
+constantes durante el experimento (27 C), de modo que k_ref es la
+cinetica efectiva a las condiciones del montaje.
 """
 
 from dataclasses import dataclass
@@ -21,10 +25,6 @@ class ParametrosLecho:
     Y_X: float = 0.4        # rendimiento de biomasa microbiana [-]
     Y_Cmic: float = 0.4     # rendimiento de CO2 microbiano [-]
     k_d: float = 0.05       # respiracion endogena [d^-1]
-    Q10: float = 2.0        # sensibilidad termica [-]
-    T_ref_C: float = 25.0   # temperatura de referencia [C]
-    theta: float = 0.7      # humedad del lecho [-]
-    K_theta: float = 0.15   # semisaturacion de humedad [-]
 
     def __post_init__(self):
         if self.Y_X + self.Y_Cmic > 1.0 + 1e-12:
@@ -35,7 +35,7 @@ def tasas_lecho(D_C: float, X: float, T_C: float,
                 p: ParametrosLecho) -> dict:
     """Tasas del lecho sin larvas [g C d^-1].
 
-      k_eff  = k_ref * Q10^((T - T_ref)/10) * theta/(K_theta + theta)
+      k_eff  = k_ref (condiciones constantes del experimento)
       rdeg   = k_eff * X * D_C/(K_SM + D_C)        (Monod)
       r_endog = k_d * X                             (mantenimiento microbiano)
       rCmic  = Y_Cmic * rdeg + r_endog              (CO2 del lecho)
@@ -48,9 +48,7 @@ def tasas_lecho(D_C: float, X: float, T_C: float,
     """
     D_C = max(float(D_C), 0.0)
     X = max(float(X), 0.0)
-    factor_T = p.Q10 ** ((T_C - p.T_ref_C) / 10.0)
-    factor_theta = p.theta / (p.K_theta + p.theta)
-    k_eff = p.k_ref * factor_T * factor_theta
+    k_eff = p.k_ref  # T_C se conserva en la firma por compatibilidad
     rdeg = k_eff * X * D_C / (p.K_SM + D_C) if D_C > 0.0 else 0.0
     r_endog = p.k_d * X
     return {

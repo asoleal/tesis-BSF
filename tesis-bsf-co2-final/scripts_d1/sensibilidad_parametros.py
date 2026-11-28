@@ -23,7 +23,7 @@ from modelo_d1.lecho import ParametrosLecho
 from modelo_d1.acople import ParametrosAcople, simular_c, rhs
 from modelo_d1.camara import carbono_a_ppm_min
 
-BASE = {"k_ref": K_REF, "delta_CS": DELTA_CS, "a_max": 1.5, "rho": 14.9937}
+BASE = {"k_ref": K_REF, "delta_CS": DELTA_CS, "a_max": 1.4999, "rho": 14.8837}
 COTAS = {"k_ref": (1e-3, 1.0), "delta_CS": (0.05, 0.95),
          "a_max": (1.0, 1.5), "rho": (0.5, 15.0)}
 

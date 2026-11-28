@@ -56,14 +56,15 @@ original de Eriksen sin parámetros adicionales.
 \paragraph{Extensión: el lecho microbiano y el acople con el alimento.}
 El lecho se describe con el carbono disponible del alimento $D_C$ y la
 biomasa microbiana $X$ [g~C por cámara]. La degradación sigue una cinética
-de \textcite{monodGrowthBacterialCultures1949}, corregida por temperatura
-($Q_{10}$) y humedad ($\theta$):
+de \textcite{monodGrowthBacterialCultures1949}:
 \begin{equation}
-  r_{\mathrm{deg}} = k_{\mathrm{ref}}\, Q_{10}^{(T-T_{\mathrm{ref}})/10}
-  \frac{\theta}{K_\theta + \theta}\; X \frac{D_C}{K_{SM} + D_C},
+  r_{\mathrm{deg}} = k_{\mathrm{ref}}\, X \frac{D_C}{K_{SM} + D_C},
   \qquad \dot X = Y_X r_{\mathrm{deg}} - k_d X,
   \label{eq:lecho}
 \end{equation}
+donde $k_{\mathrm{ref}}$ es la cinética efectiva a las condiciones medidas y
+constantes del experimento (27~\textdegree C y humedad controlada), sin
+factores adicionales de temperatura o humedad.
 El CO$_2$ del lecho es $r_{Cmic} = Y_{Cmic}
 r_{\mathrm{deg}} + k_d X$. El alimento limita la asimilación larvaria
 mediante $\phi_D = D_C/(K_D + D_C)$, de modo que $a$ en la
