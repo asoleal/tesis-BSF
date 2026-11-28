@@ -32,9 +32,9 @@ archivo oficial; las filas siguientes repiten las mismas fórmulas.
     (4)--(5) &
     $r_A=aB$, con $a$ según el instar. &
     \texttt{N4} calcula $a$ y \texttt{P4=N4*H4}. &
-    $r_A=a_{\mathrm{ef}}B$. En E0, $a_{\mathrm{ef}}=a$; en el modelo completo,
-    $a_{\mathrm{ef}}=a\,\phi_D$, donde $\phi_D$ es la limitación por
-    disponibilidad de alimento, una extensión propia. \\
+    $r_A=aB$, idéntica al archivo: la asimilación no se modula por
+    disponibilidad ni calidad del alimento; el lecho comparte el stock
+    $D_C$ sin modificar $a$. \\
     \midrule
     (6) &
     $r_{CO_2,m}=mB$. &
@@ -197,13 +197,11 @@ constituye una validación independiente del modelo con los datos propios.
     literatura de descomposición. \\
     $Y_{Cmic}$ & 0.4 & adimensional & Rendimiento de CO$_2$ microbiano;
     literatura de descomposición. \\
-    $K_{SM}$, $K_D$ & 50 & g~C & Semisaturaciones de Monod del lecho y del
-    acople; fijadas por identificabilidad. \\
+    $K_{SM}$ & 50 & g~C & Semisaturación de Monod del lecho; fijada por
+    identificabilidad. \\
     $k_d$ & 0.05 & d$^{-1}$ & Respiración endógena microbiana; literatura. \\
     \multicolumn{4}{l}{\emph{Sin factores de temperatura ni humedad: ambas
     fueron medidas y constantes durante el experimento.}} \\
-    $f_{D1}$ & 1 & adimensional & Calidad de la dieta estándar, por
-    definición. \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -222,8 +220,8 @@ constituye una validación independiente del modelo con los datos propios.
     $\log_{10} k_{\mathrm{ref}}$ & 1 & $-3$ & $0$ & $k_{\mathrm{ref}} =
     0.5034$~d$^{-1}$ (no) \\
     $\delta_{CS}$ & 1 & 0.05 & 0.95 & 0.950 (\textbf{superior}) \\
-    $a_{\max}$ & 2 & 1.0 & 1.5 & 1.500~d$^{-1}$ (\textbf{superior}) \\
-    $\rho$ & 2 & 0.5 & 15 & 14.88~mg~C~d$^{-1}$ (próximo a la superior) \\
+    $a_{\max}$ & 2 & 1.0 & 1.5 & 1.250~d$^{-1}$ (no) \\
+    $\rho$ & 2 & 0.5 & 15 & 15.00~mg~C~d$^{-1}$ (\textbf{superior}) \\
     \bottomrule
   \end{tabular}
 \end{table}

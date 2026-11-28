@@ -23,7 +23,7 @@ from scipy.optimize import least_squares
 
 from modelo_d1.parametros import ParametrosEriksen
 from modelo_d1.lecho import ParametrosLecho
-from modelo_d1.acople import ParametrosAcople, simular_c, rhs, N_LARVAS
+from modelo_d1.acople import simular_c, rhs, N_LARVAS
 from modelo_d1.camara import carbono_a_ppm_min
 from modelo_d1.simulacion import XDW0_D1
 
@@ -48,11 +48,10 @@ def predecir(theta, dias_gas, dias_crec):
     a_max, rho = theta
     p = ParametrosEriksen(amax=a_max, rho=rho)
     pl = ParametrosLecho(k_ref=K_REF, delta_CS=DELTA_CS)
-    pa = ParametrosAcople()
     dias = np.unique(np.concatenate([dias_gas, dias_crec]))
-    C = simular_c(dias, p, pl, pa)
+    C = simular_c(dias, p, pl)
     y = np.array([C[k] for k in ("B", "Ltot", "D_C", "X", "CO2", "residuo")])
-    ppm = {d: float(carbono_a_ppm_min(rhs(d, y[:, i], p, pl, pa)[4]))
+    ppm = {d: float(carbono_a_ppm_min(rhs(d, y[:, i], p, pl)[4]))
            for i, d in enumerate(dias)}
     ph = {d: peso_fresco(max(C["B"][i], 0.0), max(C["Ltot"][i], 0.0), p)
           for i, d in enumerate(dias)}

@@ -20,10 +20,10 @@ import pandas as pd
 from calibrar_etapa2 import predecir, PESO_GAS, DIA_MONTAJE_SEP, K_REF, DELTA_CS
 from modelo_d1.parametros import ParametrosEriksen
 from modelo_d1.lecho import ParametrosLecho
-from modelo_d1.acople import ParametrosAcople, simular_c, rhs
+from modelo_d1.acople import simular_c, rhs
 from modelo_d1.camara import carbono_a_ppm_min
 
-BASE = {"k_ref": K_REF, "delta_CS": DELTA_CS, "a_max": 1.4999, "rho": 14.8837}
+BASE = {"k_ref": K_REF, "delta_CS": DELTA_CS, "a_max": 1.2504, "rho": 14.9998}
 COTAS = {"k_ref": (1e-3, 1.0), "delta_CS": (0.05, 0.95),
          "a_max": (1.0, 1.5), "rho": (0.5, 15.0)}
 
@@ -47,11 +47,10 @@ def evaluar(k_ref, delta_CS, a_max, rho, datos):
     dias_gas, obs_gas, sat, dias_crec, obs_crec, de = datos
     p = ParametrosEriksen(amax=a_max, rho=rho)
     pl = ParametrosLecho(k_ref=k_ref, delta_CS=delta_CS)
-    pa = ParametrosAcople()
     dias = np.unique(np.concatenate([dias_gas, dias_crec]))
-    C = simular_c(dias, p, pl, pa)
+    C = simular_c(dias, p, pl)
     y = np.array([C[k] for k in ("B", "Ltot", "D_C", "X", "CO2", "residuo")])
-    ppm = {d: float(carbono_a_ppm_min(rhs(d, y[:, i], p, pl, pa)[4]))
+    ppm = {d: float(carbono_a_ppm_min(rhs(d, y[:, i], p, pl)[4]))
            for i, d in enumerate(dias)}
     from calibrar_etapa2 import peso_fresco
     ph = {d: peso_fresco(max(C["B"][i], 0.0), max(C["Ltot"][i], 0.0), p)

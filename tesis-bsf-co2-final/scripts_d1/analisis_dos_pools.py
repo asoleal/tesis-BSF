@@ -29,7 +29,7 @@ from scipy.optimize import least_squares
 from modelo_d1.parametros import ParametrosEriksen
 from modelo_d1.nucleo import estado_inicial, tasas_larva
 from modelo_d1.lecho import ParametrosLecho
-from modelo_d1.acople import (ParametrosAcople, PULSOS_D1, MS_D1,
+from modelo_d1.acople import (PULSOS_D1, MS_D1,
                               DELTA_C_ALIM, N_LARVAS, T_CAMARA_C)
 from modelo_d1.camara import carbono_a_ppm_min
 from modelo_d1.simulacion import MONTAJE_ECLOSION_D, T_FIN, XDW0_D1
@@ -38,9 +38,7 @@ DIA_MONTAJE_SEP = 3
 K_SM = 50.0
 DELTA_CS = 0.95
 P_LARVA = ParametrosEriksen(amax=1.5, rho=14.9937)  # nucleo final sin pastoreo
-P_AC = ParametrosAcople()  # sin pastoreo: el modelo D1 final lo elimino
 P_LECHO = ParametrosLecho()  # solo para Y_X, Y_Cmic, k_d, Q10, etc.
-K_D = P_AC.K_D
 BOUNDS = [(-1.0, 1.0), (-3.0, 0.0), (0.05, 0.95)]  # log10 k_F, log10 k_S, f_F
 ARRANQUES = [(0.0, -1.3, 0.3), (0.5, -2.0, 0.5), (-0.5, -0.5, 0.2),
              (0.7, -2.5, 0.7)]
@@ -59,9 +57,7 @@ def rhs_2pools(t, y, k_F, k_S, f_F, con_larvas):
     r_endog = P_LECHO.k_d * X
     rCmic = P_LECHO.Y_Cmic * rdeg + r_endog
     if con_larvas:
-        phi_D = (D_F + D_S) / (K_D + D_F + D_S) if (D_F + D_S) > 0 else 0.0
-        larva = tasas_larva(B, t + MONTAJE_ECLOSION_D, P_LARVA,
-                            P_AC.f_dieta * phi_D)
+        larva = tasas_larva(B, t + MONTAJE_ECLOSION_D, P_LARVA)
         consumo = N_LARVAS * larva["rA"] / 1000.0
         pastoreo = 0.0
         dB, dL = larva["dB"], larva["dLtot"]

@@ -16,7 +16,7 @@ import pandas as pd
 
 from modelo_d1.parametros import ParametrosEriksen
 from modelo_d1.lecho import ParametrosLecho
-from modelo_d1.acople import ParametrosAcople, simular_c, rhs, N_LARVAS
+from modelo_d1.acople import simular_c, rhs, N_LARVAS
 from modelo_d1.camara import carbono_a_ppm_min
 from modelo_d1.simulacion import simular_e0
 from calibrar_etapa2 import peso_fresco, K_REF, DELTA_CS
@@ -52,11 +52,10 @@ def main():
     # C calibrado
     p = ParametrosEriksen(amax=A_MAX, rho=RHO)
     pl = ParametrosLecho(k_ref=K_REF, delta_CS=DELTA_CS)
-    pa = ParametrosAcople()
     dias = np.unique(np.concatenate([dias_gas, dias_crec]))
-    C = simular_c(dias, p, pl, pa)
+    C = simular_c(dias, p, pl)
     y = np.array([C[k] for k in ("B", "Ltot", "D_C", "X", "CO2", "residuo")])
-    ppm_C = {d: float(carbono_a_ppm_min(rhs(d, y[:, i], p, pl, pa)[4]))
+    ppm_C = {d: float(carbono_a_ppm_min(rhs(d, y[:, i], p, pl)[4]))
              for i, d in enumerate(dias)}
     ph_C = {d: peso_fresco(max(C["B"][i], 0.0), max(C["Ltot"][i], 0.0), p)
             for i, d in enumerate(dias)}

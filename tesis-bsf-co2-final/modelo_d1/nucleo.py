@@ -29,8 +29,7 @@ def instar(B: float, t: float, p: ParametrosEriksen) -> int:
     return 7 if B >= Bmax_t(t, p) else 6
 
 
-def asimilacion(B: float, t: float, p: ParametrosEriksen,
-                factor_alimento: float = 1.0) -> tuple[float, float]:
+def asimilacion(B: float, t: float, p: ParametrosEriksen) -> tuple[float, float]:
     """Tasa de asimilacion del Eriksen original.
 
     a por instar [d^-1]:
@@ -39,9 +38,6 @@ def asimilacion(B: float, t: float, p: ParametrosEriksen,
       instar 7: a = 0                                      (prepupa)
 
     Devuelve (a, rA) con rA = a * B en mg C d^-1 por larva.
-    factor_alimento (extension de este estudio, bloque 11):
-    f_dieta * phi_D, con phi_D = D_C/(K_D + D_C). Por defecto 1.0,
-    que recupera el Eriksen puro.
     """
     B = max(float(B), 0.0)
     I = instar(B, t, p)
@@ -51,12 +47,10 @@ def asimilacion(B: float, t: float, p: ParametrosEriksen,
         a = p.amax * max(1.0 - (B / Bmax_t(t, p)) ** p.alpha, 0.0)
     else:
         a = 0.0
-    a_eff = a * factor_alimento
-    return a_eff, a_eff * B
+    return a, a * B
 
 
-def crecimiento(B: float, t: float, p: ParametrosEriksen,
-                factor_alimento: float = 1.0) -> dict:
+def crecimiento(B: float, t: float, p: ParametrosEriksen) -> dict:
     """Crecimiento estructural y mantenimiento, instares 5 y 6 [mg C d^-1].
 
     Eriksen:
@@ -70,15 +64,14 @@ def crecimiento(B: float, t: float, p: ParametrosEriksen,
     La prepupa (instar 7) se trata en el bloque 6.
     """
     B = max(float(B), 0.0)
-    a, _ = asimilacion(B, t, p, factor_alimento)
+    a, _ = asimilacion(B, t, p)
     G = max(1.0 - (B / Bmax_t(t, p)) ** p.beta, 0.0)
     muB = ((a - p.m) / (1.0 + p.YB)) * G
     rB = muB * B
     return {"G": G, "muB": muB, "rB": rB, "rCB": p.YB * rB, "rCm": p.m * B}
 
 
-def lipidos(B: float, t: float, p: ParametrosEriksen,
-            factor_alimento: float = 1.0) -> dict:
+def lipidos(B: float, t: float, p: ParametrosEriksen) -> dict:
     """Compartimento lipidico, instares 5 y 6 [mg C d^-1].
 
     Eriksen:
@@ -90,8 +83,8 @@ def lipidos(B: float, t: float, p: ParametrosEriksen,
     dLtot = rL + delta_LB * rB: el lipido total tambien incluye el
     asociado a la estructura nueva (delta_LB).
     """
-    _, rA = asimilacion(B, t, p, factor_alimento)
-    c = crecimiento(B, t, p, factor_alimento)
+    _, rA = asimilacion(B, t, p)
+    c = crecimiento(B, t, p)
     sL = rA - (c["rB"] + c["rCm"] + c["rCB"])
     rL = sL / (1.0 + p.YL) if sL >= 0.0 else sL
     return {
@@ -119,8 +112,7 @@ def prepupa(B: float, p: ParametrosEriksen) -> dict:
     }
 
 
-def tasas_larva(B: float, t: float, p: ParametrosEriksen,
-                factor_alimento: float = 1.0) -> dict:
+def tasas_larva(B: float, t: float, p: ParametrosEriksen) -> dict:
     """Todas las tasas de una larva [mg C d^-1], segun su instar.
 
     Cierre de CO2 (Eriksen):
@@ -131,10 +123,10 @@ def tasas_larva(B: float, t: float, p: ParametrosEriksen,
       rA = rB + rL + rCO2   (asimilado = estructura + lipidos + CO2)
     """
     I = instar(B, t, p)
-    _, rA = asimilacion(B, t, p, factor_alimento)
+    _, rA = asimilacion(B, t, p)
     if I < 7:
-        c = crecimiento(B, t, p, factor_alimento)
-        l = lipidos(B, t, p, factor_alimento)
+        c = crecimiento(B, t, p)
+        l = lipidos(B, t, p)
         tasas = {**c, **l}
     else:
         tasas = prepupa(B, p)
