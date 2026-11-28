@@ -59,14 +59,33 @@ biomasa microbiana $X$ [g~C por cámara]. La degradación sigue una cinética
 de \textcite{monodGrowthBacterialCultures1949}:
 \begin{equation}
   r_{\mathrm{deg}} = k_{\mathrm{ref}}\, X \frac{D_C}{K_{SM} + D_C},
-  \qquad \dot X = Y_X r_{\mathrm{deg}} - k_d X,
   \label{eq:lecho}
 \end{equation}
 donde $k_{\mathrm{ref}}$ es la cinética efectiva a las condiciones medidas y
 constantes del experimento (27~\textdegree C y humedad controlada), sin
-factores adicionales de temperatura o humedad.
-El CO$_2$ del lecho es $r_{Cmic} = Y_{Cmic}
-r_{\mathrm{deg}} + k_d X$. El alimento limita la asimilación larvaria
+factores adicionales de temperatura o humedad. La biomasa microbiana y su
+respiración siguen el balance de carbono con rendimientos habitual en
+cinética de descomposición \parencite{parnasModelDecompositionOrganic1975}:
+de cada unidad de carbono degradado, una
+fracción $Y_X$ forma biomasa nueva y una fracción $Y_{Cmic}$ se emite como
+CO$_2$, mientras la respiración endógena transfiere carbono de la biomasa
+al CO$_2$ a tasa $k_d$, siguiendo la formulación de mantenimiento microbiano
+de \textcite{pirtMaintenanceEnergyBacteria1965} y su forma estándar en
+modelos de crecimiento con decaimiento endógeno
+\parencite{tchobanoglousWastewaterEngineering2003}:
+\begin{equation}
+  \dot X = Y_X\, r_{\mathrm{deg}} - k_d X,
+  \label{eq:biomasa_mic}
+\end{equation}
+\begin{equation}
+  r_{Cmic} = Y_{Cmic}\, r_{\mathrm{deg}} + k_d X.
+  \label{eq:co2_lecho}
+\end{equation}
+El mismo flujo endógeno $k_d X$ resta biomasa en la ec.~\eqref{eq:biomasa_mic}
+y suma CO$_2$ en la ec.~\eqref{eq:co2_lecho}: no son dos fuentes
+independientes, sino las dos caras de la respiración endógena. Esta
+estructura garantiza el cierre del balance del lecho,
+$r_{\mathrm{deg}} = \dot X + r_{Cmic} + (1 - Y_X - Y_{Cmic})\,r_{\mathrm{deg}}$. El alimento limita la asimilación larvaria
 mediante $\phi_D = D_C/(K_D + D_C)$, de modo que $a$ en la
 ec.~\eqref{eq:asimilacion} se reemplaza por $a\, f_{\mathrm{dieta}}\, \phi_D$
 (con $f_{D1} = 1$ por definición). El carbono no asimilado ni degradado se
