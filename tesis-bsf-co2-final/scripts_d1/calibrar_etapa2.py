@@ -25,7 +25,8 @@ from modelo_d1.parametros import ParametrosEriksen
 from modelo_d1.lecho import ParametrosLecho
 from modelo_d1.acople import simular_c, rhs, N_LARVAS
 from modelo_d1.camara import carbono_a_ppm_min
-from modelo_d1.simulacion import XDW0_D1
+from modelo_d1.simulacion import XDW0_D1, MONTAJE_ECLOSION_D
+from modelo_d1.nucleo import instar
 
 DIA_MONTAJE_SEP = 3
 F_MS = 0.325
@@ -33,9 +34,10 @@ PESO_GAS = 25.0  # ppm/min, ponderacion declarada (no metrologica)
 BOUNDS = {"a_max": (1.0, 1.5), "rho": (0.5, 15.0)}
 ARRANQUES = [(1.2, 3.0), (1.4, 8.0), (1.1, 1.0), (1.5, 12.0), (1.4759, 6.5922)]
 
-# etapa 1 (D1), calibrada contra los controles
-K_REF = 0.5321
-DELTA_CS = 0.95
+# etapa 1 (D1): se lee del CSV de calibracion, fuente unica de parametros
+_etapa1 = pd.read_csv("resultados/d1/calibracion_etapa1.csv").set_index("parametro")["valor"]
+K_REF = float(_etapa1["k_ref"])
+DELTA_CS = float(_etapa1["delta_CS"])
 
 
 def peso_fresco(B, Ltot, p):
@@ -49,16 +51,26 @@ def predecir(theta, dias_gas, dias_crec, suavizado=True):
     p = ParametrosEriksen(amax=a_max, rho=rho, freno_continuo=suavizado)
     pl = ParametrosLecho(k_ref=K_REF, delta_CS=DELTA_CS)
     dias = np.unique(np.concatenate([dias_gas, dias_crec]))
-    C = simular_c(dias, p, pl)
+    # la restriccion de prepupa se evalua en rejilla fina, no solo en los
+    # dias de medicion (antes se escapaba la transicion entre observaciones)
+    dias_fino = np.unique(np.concatenate([dias, np.arange(0.0, 14.01, 0.1)]))
+    C = simular_c(dias_fino, p, pl)
+    y = np.array([C[k] for k in ("B", "Ltot", "D_C", "X", "CO2", "residuo")])
     y = np.array([C[k] for k in ("B", "Ltot", "D_C", "X", "CO2", "residuo")])
     ppm = {d: float(carbono_a_ppm_min(rhs(d, y[:, i], p, pl)[4]))
-           for i, d in enumerate(dias)}
+           for i, d in enumerate(dias_fino)}
     ph = {d: peso_fresco(max(C["B"][i], 0.0), max(C["Ltot"][i], 0.0), p)
-          for i, d in enumerate(dias)}
-    return np.array([ppm[d] for d in dias_gas]), np.array([ph[d] for d in dias_crec])
+          for i, d in enumerate(dias_fino)}
+    dias_t7 = [d for i, d in enumerate(dias_fino)
+               if instar(max(C["B"][i], 0.0), d + MONTAJE_ECLOSION_D, p) == 7]
+    t7 = min(dias_t7) if dias_t7 else None
+    return (np.array([ppm[d] for d in dias_gas]),
+            np.array([ph[d] for d in dias_crec]), t7)
 
 
 def main(suavizado=True):
+    import os
+    PESO_EXACTO = float(os.environ.get("PESO_EXACTO", "1.0"))
     SUAVIZADO = suavizado
     cierres = pd.read_csv("datos/procesados/cierres_etiquetados.csv")
     gas = cierres[(~cierres["excluir_promedio"]) & (cierres["Gas"] == "co2")
@@ -75,9 +87,14 @@ def main(suavizado=True):
     de = np.maximum(crec["de_mg"].to_numpy(float), 0.1 * obs_crec)
 
     def residuos(theta):
-        ppm, ph = predecir(theta, dias_gas, dias_crec, SUAVIZADO)
-        r_gas = np.where(sat & (ppm >= obs_gas), 0.0, (ppm - obs_gas) / PESO_GAS)
-        return np.concatenate([r_gas, (ph - obs_crec) / de])
+        ppm, ph, t7 = predecir(theta, dias_gas, dias_crec, SUAVIZADO)
+        # el unico cierre exacto pesa PESO_EXACTO veces mas que los saturados
+        w = np.where(sat, 1.0, PESO_EXACTO)
+        r_gas = np.where(sat & (ppm >= obs_gas), 0.0, (ppm - obs_gas) / PESO_GAS * w)
+        # restriccion observada: la prepupa ocurrio entre los dias 14 y 16;
+        # se penaliza cualquier entrada en instar 7 antes del dia 14
+        r_t7 = 50.0 * max(0.0, 14.0 - t7) if t7 is not None else 0.0
+        return np.concatenate([r_gas, (ph - obs_crec) / de, [r_t7]])
 
     lo = np.array([b[0] for b in BOUNDS.values()])
     hi = np.array([b[1] for b in BOUNDS.values()])
@@ -88,13 +105,13 @@ def main(suavizado=True):
         if mejor is None or sol.cost < mejor.cost:
             mejor = sol
     a_max, rho = mejor.x
-    ppm, ph = predecir(mejor.x, dias_gas, dias_crec, SUAVIZADO)
+    ppm, ph, t7 = predecir(mejor.x, dias_gas, dias_crec, SUAVIZADO)
 
     residuo_sat = np.where(sat & (ppm >= obs_gas), 0.0, ppm - obs_gas)
     rmse_cens = float(np.sqrt(np.mean(residuo_sat ** 2)))
     rmse_crec = float(np.sqrt(np.mean((ph - obs_crec) ** 2)))
 
-    sufijo = ""  # el suavizado es el C definitivo
+    sufijo = "" if PESO_EXACTO == 1.0 else f"_w{PESO_EXACTO:g}"
     Path("resultados/d1").mkdir(parents=True, exist_ok=True)
     pd.DataFrame({
         "parametro": ["a_max", "rho"],
@@ -103,6 +120,7 @@ def main(suavizado=True):
     }).to_csv(f"resultados/d1/calibracion_etapa2{sufijo}.csv", index=False)
 
     print(f"a_max = {a_max:.4f} d^-1, rho = {rho:.4f} mg C/d")
+    print(f"prepupa: {'dia ' + format(t7, '.1f') if t7 is not None else 'no ocurre antes del dia 14'}")
     print(f"RMSE gas censurado = {rmse_cens:.2f} ppm/min")
     print(f"RMSE crecimiento = {rmse_crec:.2f} mg (media obs = {obs_crec.mean():.1f} mg)")
     print("\nGas (cierre a cierre):")

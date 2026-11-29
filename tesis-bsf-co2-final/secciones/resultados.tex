@@ -36,13 +36,15 @@ validación independiente de su cinética.
 Con el lecho congelado, se ajustaron $a_{\max}$ y $\rho$ contra
 tres cierres de gas de D1 (días~6 y~8 saturados, día~10 exacto) y los siete
 pesajes de la curva de crecimiento. Los valores obtenidos fueron
-$a_{\max} = 1.28$~d$^{-1}$, en el interior de su cota, y
-$\rho = 15.00$~mg~C~d$^{-1}$, en la cota superior de búsqueda; este último
-se interpreta como límite del ajuste y no como estimación puntual precisa.
-El RMSE censurado de gas
-fue 12.12~ppm/min (3.4~\% de la media observada, 357.21~ppm/min), dentro del
-criterio de buen ajuste, con el único cierre exacto reproducido con un error
-de $-5.5$~\%. El crecimiento, empleado únicamente como restricción
+$a_{\max} = 1.135$~d$^{-1}$ y $\rho = 2.18$~mg~C~d$^{-1}$, ambos en el
+interior de sus cotas. El RMSE censurado de gas
+fue 80.58~ppm/min (22.6~\% de la media observada, 357.21~ppm/min), dentro del
+criterio de aceptación, con el único cierre exacto sobreestimado en
+$+40.4$~\%: el modelo no reproduce el descenso tardío entre los días~8 y~10.
+Con estos parámetros, la transición a prepupa ocurre al
+día~14, dentro de la ventana observada experimentalmente (larvas visibles
+al día~14, prepupas dos días después), y la trayectoria es continua en todo
+el periodo medido. El crecimiento, empleado únicamente como restricción
 fisiológica de la calibración y no como salida de predicción evaluada, mostró
 un desajuste sistemático: el modelo subestima el arranque ($-55$~\% en el
 día~4) y sobreestima el final ($+36$~\% en el día~10), con un RMSE de
@@ -62,17 +64,33 @@ ligeramente por encima del criterio de aceptación declarado del 30~\%.
 
 \paragraph{Comparación con el modelo de referencia.}
 El Cuadro~\ref{tab:e0_c_d1} compara ambas configuraciones cierre a cierre.
-El modelo completo redujo el RMSE censurado de gas en un 90~\% (de 115.72 a
-12.12~ppm/min) y el error del único cierre exacto de $+15.6$ a $-5.5$~\%.
+El modelo completo redujo el RMSE censurado de gas en un 30~\% (de 115.72 a
+80.58~ppm/min): E0 queda fuera del criterio de aceptación y C dentro.
+A cambio, C sobreestima el cierre exacto más que E0 ($+40.4$ frente a
+$+15.6$~\%), porque no reproduce el descenso tardío.
 Ninguna configuración
-alcanzó la cota saturada del día~6 ---aunque el modelo completo quedó a un
-2.9~\% por debajo---: la emisión temprana observada excede lo
+alcanzó la cota saturada del día~6, y C quedó un 16.5~\% por debajo de ella: la emisión temprana observada excede lo
 que cualquiera de las dos estructuras reproduce, una limitación que se
 declara y se retoma en la discusión. La mejora del
 modelo completo proviene del lecho microbiano de Monod y de la
 recalibración del núcleo. La Figura~\ref{fig:d1_flujo} compara las
 trayectorias completas de ambas configuraciones frente a los cierres
 observados.
+
+\paragraph{Lectura de las trayectorias.}
+La Figura~\ref{fig:d1_flujo} permite ver de dónde viene la diferencia entre
+configuraciones. E0 crece más lento y se mantiene por debajo de C durante
+todo el periodo: con $\rho = 1$ su techo estructural apenas decrece y la
+larva permanece en instar~6, sin cese de alimentación dentro del
+experimento. C alcanza un máximo de 441~ppm/min hacia el día~8.5 y luego
+declina suavemente, sin transiciones abruptas dentro del periodo medido:
+la entrada en prepupa ocurre al día~14, dentro de la ventana observada.
+Sin embargo, ese descenso es demasiado lento: al día~10 C predice 401
+frente a 286~ppm/min observados. La caída tardía observada es más rápida
+que cualquier declinación por frenado logístico o agotamiento de alimento
+que la estructura produce, y no coincide con prepupa. Ninguna trayectoria
+alcanza la cota del día~6, y el tramo posterior al día~10 es extrapolación
+sin mediciones.
 
 \begin{table}[htbp]
   \centering
@@ -93,11 +111,11 @@ observados.
     \toprule
     Día larvario & Observado (ppm/min) & E0 (ppm/min) & C (ppm/min) \\
     \midrule
-    6 (saturado) & $\geq 474.23$ & 278.84 & 460.24 \\
-    8 (saturado) & $\geq 311.82$ & 337.07 & 475.91 \\
-    10 (exacto)  & 285.57 & 330.24 ($+15.6$~\%) & 269.93 ($-5.5$~\%) \\
+    6 (saturado) & $\geq 474.23$ & 278.84 & 395.89 \\
+    8 (saturado) & $\geq 311.82$ & 337.07 & 440.69 \\
+    10 (exacto)  & 285.57 & 330.24 ($+15.6$~\%) & 401.08 ($+40.4$~\%) \\
     \midrule
-    RMSE censurado & --- & 115.72 (32.4~\%) & 12.12 (3.4~\%) \\
+    RMSE censurado & --- & 115.72 (32.4~\%) & 80.58 (22.6~\%) \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -108,12 +126,12 @@ observados.
   \caption{Trayectorias de CO$_2$ en D1 del modelo de referencia E0 (gris)
   y del modelo completo C (negro), frente a los cierres observados. El
   círculo es el único cierre exacto (día~10); los triángulos con flecha son
-  cotas inferiores por saturación del sensor, no valores exactos. El tramo
-  posterior al día~10 se dibuja discontinuo por ser extrapolación fuera del
-  rango medido. Los escalones hacia los días~3--4 corresponden a la
-  transición del instar~5 al~6 en la formulación de Eriksen, y la caída de
-  C hacia el día~9 a la entrada en prepupa (instar~7), una fase sin
-  mediciones propias.}
+  cotas inferiores por saturación del sensor, no valores exactos. La figura
+  se presenta hasta el día~11; el tramo posterior al día~10 se dibuja
+  discontinuo por ser extrapolación fuera del rango medido. Ambas curvas
+  son continuas en el periodo mostrado: la transición a prepupa de C ocurre
+  al día~14, dentro de la ventana observada (días 14--16) y fuera del rango
+  graficado.}
   \label{fig:d1_flujo}
 \end{figure}
 
@@ -127,30 +145,28 @@ emisión temprana no explicada por el núcleo ni por el lecho de Monod simple.
 Tercero, el crecimiento temprano quedó subestimado de forma sistemática: el
 núcleo de Eriksen no reproduce el incremento observado entre los días~2 y~4,
 y el crecimiento se empleó como restricción fisiológica del ajuste, no como
-predicción precisa. Cuarto, $\delta_{CS}$ y $\rho$ alcanzaron sus cotas superiores, mientras
-$a_{\max}$ quedó en el interior de la suya; los valores en
-frontera acotan lo que estos datos permiten estimar. El modelo se evaluó
-únicamente en fase larvaria, pues el experimento no incluyó mediciones de
-prepupa. Además, con los parámetros calibrados la larva simulada alcanza el
-instar~7 hacia el día~9.5: el ajuste del cierre del día~10 depende así del
-mecanismo de prepupa heredado del modelo de referencia, una fase sin
-mediciones propias, y ese ajuste tardío debe leerse como extrapolación del
-modelo y no como validación experimental de la prepupa.
+predicción precisa. Cuarto, $\delta_{CS}$ alcanzó su cota superior; $a_{\max}$ y $\rho$
+quedaron en el interior de las suyas. La transición a prepupa no se dejó
+libre: se restringió a la ventana observada (días 14--16 desde el montaje),
+y con los parámetros calibrados ocurre al día~14, de modo que toda la fase
+medida corresponde a larvas en los instares~5 y~6. La consecuencia es que
+el descenso tardío del gas no queda explicado por el cese larvario de
+alimentación: ocurrió antes de la prepupa observada y señala otro mecanismo
+---agotamiento del alimento disponible o dinámica del lecho--- que la
+estructura actual no captura.
 
 \paragraph{Sensibilidad y optimalidad de los parámetros.}
 La sensibilidad local se evaluó perturbando $\pm 20$~\% cada parámetro
 calibrado, solo hacia el interior en las fronteras. El costo del ajuste fue
-más sensible a $a_{\max}$: reducirla un 20~\% elevó el costo de 30.84 a
-57.37, mientras que $\rho$ mostró un óptimo plano por encima de su valor
-calibrado. Una rejilla de 330 combinaciones de $a_{\max}$ y $\rho$ confirmó
+más sensible a $a_{\max}$: reducirla un 20~\% elevó el costo de 70.00 a
+83.79, mientras que $\rho$ quedó en el interior de su cota una vez impuesta
+la ventana observada de prepupa. Una rejilla de 330 combinaciones de $a_{\max}$ y $\rho$ confirmó
 que el mínimo se encuentra en los valores calibrados, sin otro mínimo local
 de menor costo. El parámetro $k_{\mathrm{ref}}$ mostró una tensión entre
-bloques de datos: aumentarlo un 10~\% mejoraría el RMSE de los tratamientos
-(de 12.12 a 5.65~ppm/min), pero degradaría el de los controles de 2.07 a
-16.52~ppm/min. Se conservó el valor calibrado contra los controles, la
-única medición directa de la cinética microbiana; la tensión indica que el
-lecho con larvas emite más de lo que la cinética medida sin larvas
-explica, una limitación estructural coherente con la emisión temprana no
-alcanzada del día~6. En conjunto, los parámetros reportados son los
-óptimos dentro del protocolo declarado, y su posición en las fronteras de
-búsqueda describe el límite de la estructura frente a estos datos.
+bloques de datos: con la ventana de prepupa impuesta, aumentarlo un 10~\% empeora
+tanto los tratamientos (RMSE de 80.58 a 88.27~ppm/min) como los controles
+(de 2.07 a 16.52~ppm/min), de modo que el valor calibrado es un óptimo
+claro y no un compromiso entre bloques. En conjunto, los parámetros
+reportados son los óptimos dentro del protocolo declarado y de la
+restricción observada de prepupa; la única frontera alcanzada es la de
+$\delta_{CS}$ en la etapa~1.

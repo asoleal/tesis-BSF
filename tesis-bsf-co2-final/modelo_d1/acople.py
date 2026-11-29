@@ -51,8 +51,10 @@ def simular_c(dias: np.ndarray, p_larva: ParametrosEriksen,
     y = np.array([B0, L0, D_C0, 1.0, 0.0, 0.0])   # X0 = 1 g C (fijo)
     cortes = sorted({0.0, T_FIN} | {d for d, _ in PULSOS_D1 if 0 < d < T_FIN})
     salida = {k: [] for k in ("B", "Ltot", "D_C", "X", "CO2", "residuo")}
-    for a, b in zip(cortes[:-1], cortes[1:]):
-        seg = dias[(dias >= a) & (dias <= b)]
+    for i, (a, b) in enumerate(zip(cortes[:-1], cortes[1:])):
+        # el segmento posterior a un pulso excluye su extremo izquierdo:
+        # ese dia ya fue evaluado por el segmento anterior (sin duplicados)
+        seg = dias[(dias >= a) & (dias <= b)] if i == 0 else dias[(dias > a) & (dias <= b)]
         if a > 0.0:
             g = dict(PULSOS_D1)[a]
             y[2] += g * MS_D1 * DELTA_C_ALIM * p_lecho.delta_CS

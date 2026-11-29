@@ -21,9 +21,13 @@ from calibrar_etapa2 import predecir, PESO_GAS, DIA_MONTAJE_SEP, K_REF, DELTA_CS
 from modelo_d1.parametros import ParametrosEriksen
 from modelo_d1.lecho import ParametrosLecho
 from modelo_d1.acople import simular_c, rhs
+from modelo_d1.nucleo import instar
+from modelo_d1.simulacion import MONTAJE_ECLOSION_D
 from modelo_d1.camara import carbono_a_ppm_min
 
-BASE = {"k_ref": K_REF, "delta_CS": DELTA_CS, "a_max": 1.2831, "rho": 15.0}
+_e2 = pd.read_csv("resultados/d1/calibracion_etapa2.csv").set_index("parametro")["valor"]
+BASE = {"k_ref": K_REF, "delta_CS": DELTA_CS,
+        "a_max": float(_e2["a_max"]), "rho": float(_e2["rho"])}
 COTAS = {"k_ref": (1e-3, 1.0), "delta_CS": (0.05, 0.95),
          "a_max": (1.0, 1.5), "rho": (0.5, 15.0)}
 
@@ -48,23 +52,28 @@ def evaluar(k_ref, delta_CS, a_max, rho, datos):
     p = ParametrosEriksen(amax=a_max, rho=rho, freno_continuo=True)
     pl = ParametrosLecho(k_ref=k_ref, delta_CS=delta_CS)
     dias = np.unique(np.concatenate([dias_gas, dias_crec]))
-    C = simular_c(dias, p, pl)
+    dias_fino = np.unique(np.concatenate([dias, np.arange(0.0, 14.01, 0.1)]))
+    C = simular_c(dias_fino, p, pl)
     y = np.array([C[k] for k in ("B", "Ltot", "D_C", "X", "CO2", "residuo")])
     ppm = {d: float(carbono_a_ppm_min(rhs(d, y[:, i], p, pl)[4]))
-           for i, d in enumerate(dias)}
+           for i, d in enumerate(dias_fino)}
     from calibrar_etapa2 import peso_fresco
     ph = {d: peso_fresco(max(C["B"][i], 0.0), max(C["Ltot"][i], 0.0), p)
-          for i, d in enumerate(dias)}
+          for i, d in enumerate(dias_fino)}
     pg = np.array([ppm[d] for d in dias_gas])
     pc = np.array([ph[d] for d in dias_crec])
     res = np.where(sat & (pg >= obs_gas), 0.0, pg - obs_gas)
     r_gas = res / PESO_GAS
     r_crec = (pc - obs_crec) / de
+    dias_t7 = [d for i, d in enumerate(dias_fino)
+               if instar(max(C["B"][i], 0.0), d + MONTAJE_ECLOSION_D, p) == 7]
+    t7 = min(dias_t7) if dias_t7 else None
+    r_t7 = 50.0 * max(0.0, 14.0 - t7) if t7 is not None else 0.0
     return {
         "rmse_gas": float(np.sqrt(np.mean(res ** 2))),
         "rmse_crec": float(np.sqrt(np.mean((pc - obs_crec) ** 2))),
         "dia10": float(pg[-1]),
-        "costo": float(0.5 * (np.sum(r_gas ** 2) + np.sum(r_crec ** 2))),
+        "costo": float(0.5 * (np.sum(r_gas ** 2) + np.sum(r_crec ** 2) + r_t7 ** 2)),
     }
 
 

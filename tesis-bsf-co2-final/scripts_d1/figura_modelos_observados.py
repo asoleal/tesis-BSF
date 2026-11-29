@@ -24,8 +24,8 @@ from modelo_d1.acople import simular_c, rhs, N_LARVAS
 from modelo_d1.simulacion import simular_e0
 from modelo_d1.camara import carbono_a_ppm_min
 
-DIAS = np.linspace(0, 14, 561)
-CORTE_OBS = 10.0  # ultimo dia con cierre de tratamiento
+DIAS = np.linspace(0, 11, 441)
+CORTE_OBS = 10.0  # ultimo dia con cierre de tratamiento; figura hasta dia 11
 
 
 def serie_c():
@@ -33,7 +33,8 @@ def serie_c():
     par = pd.read_csv("resultados/d1/calibracion_etapa2.csv").set_index("parametro")["valor"]
     p = ParametrosEriksen(amax=float(par["a_max"]), rho=float(par["rho"]),
                           freno_continuo=True)
-    pl = ParametrosLecho(k_ref=0.5034, delta_CS=0.95)
+    e1 = pd.read_csv("resultados/d1/calibracion_etapa1.csv").set_index("parametro")["valor"]
+    pl = ParametrosLecho(k_ref=float(e1["k_ref"]), delta_CS=float(e1["delta_CS"]))
     C = simular_c(DIAS, p, pl)
     y = np.array([C[k] for k in ("B", "Ltot", "D_C", "X", "CO2", "residuo")])
     return np.array([float(carbono_a_ppm_min(rhs(d, y[:, i], p, pl)[4]))
@@ -65,7 +66,7 @@ for valores, color, etiqueta in [(c_c, "black", "Modelo C (Eriksen + lecho Monod
     ax.plot(DIAS[m], valores[m], color=color, lw=1.6, ls="--")
 
 ax.plot([], [], color="0.4", lw=1.6, ls="--",
-        label="Extrapolación (días 10–14, sin datos)")
+        label="Extrapolación (días 10–11, sin datos)")
 ax.plot([10], [285.57], "o", color="tab:red", ms=8, zorder=5,
         label="Cierre exacto observado")
 for d, v in [(6, 474.23), (8, 311.82)]:
@@ -79,8 +80,8 @@ ax.plot([], [], "^", color="tab:red", ms=10, mfc="none", mew=1.8,
 ax.axvline(CORTE_OBS, color="0.85", lw=0.8, zorder=0)
 ax.set_xlabel("Día desde el montaje")
 ax.set_ylabel(r"Tasa de CO$_2$ (ppm/min)")
-ax.set_xlim(0, 14)
-ax.set_ylim(0, 620)
+ax.set_xlim(0, 11)
+ax.set_ylim(0, 560)
 ax.legend(fontsize=8, loc="upper left", frameon=False)
 fig.tight_layout()
 fig.savefig(f"figuras/d1_modelos_observados{SUF}.png", dpi=200)
